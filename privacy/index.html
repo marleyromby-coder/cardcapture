@@ -56,7 +56,7 @@
     <span>CardCapture</span>
   </a>
 
-  <p class="kicker">Privacy Policy · Last updated 23 November 2026</p>
+  <p class="kicker">Privacy Policy · Last updated 26 November 2026</p>
   <h1>What CardCapture knows about you.</h1>
   <p class="lead">Very little, and you decide the rest. The app itself keeps no record of you: no
   analytics, no tracking, no advertising identifier, and no third-party SDK that phones home.
@@ -279,7 +279,10 @@
     <li>if you have Pro: that you do, so a check can show beside your name. The app names one
     purchase to the server, which asks Apple about it and keeps a scrambled form of the purchase
     and the date the check runs to;</li>
-    <li>reports you make, until they have been answered, and what was decided.</li>
+    <li>reports you make, until they have been answered, and what was decided;</li>
+    <li>if you switch trading on: the cards on your wishlist, your spare copies, the binders you
+    mark for trade, and the trade proposals you send and receive (see
+    <a href="#trading">Trading</a>).</li>
   </ul>
   <p><strong>A profile photo</strong>, if you upload one, is cut to a small square on your phone, and
   the place it was taken and other details stored in the picture are removed before it is sent.
@@ -317,6 +320,39 @@
   <p><strong>The legal basis</strong> is the agreement you enter by joining: we cannot show a profile
   without keeping one. You can end it at any time by deleting the profile.</p>
 
+  <h2 id="trading">Trading — off until you switch it on</h2>
+  <p>From version 1.6 members can suggest card trades to each other. Trading is off until you
+  switch on <em>Open to trades</em> on your profile. While it is on, the server holds:</p>
+  <ul>
+    <li>the cards on your wishlist in the Hunt tab (up to 200);</li>
+    <li>your spare copies: every card you hold more than once, with how many, taken from your
+    whole collection, not only from the binders you show (up to 200);</li>
+    <li>which of the binders you show you have marked <em>For trade</em>;</li>
+    <li>the trade proposals you send and receive: the other member, the cards and counts each
+    way, whether it is open, accepted, declined, withdrawn or ran out, and when.</li>
+  </ul>
+  <p>No price, value or amount is sent for any of it, and a proposal holds cards only, with no
+  message. When your phone compares the two sides of a proposal, it uses its own price
+  estimates, and they stay on your phone.</p>
+  <p><strong>Who sees it.</strong> Your wishlist, your spare copies and your binders marked for
+  trade are seen by the people who can see your profile: if it is public, every signed-in
+  member; if it is private, only the members you have accepted. Nobody you have blocked, and
+  nobody who has blocked you, sees any of it. A proposal is seen only by the two members in it.
+  If one of them reports it, the developer also sees it, with how many proposals the two have
+  made each other in the last 30 days, until the report has been answered.</p>
+  <p><strong>How long.</strong> Your wishlist and spare copies are replaced each time your phone
+  updates them. They are deleted, with the binder marks, when you switch trading off or delete
+  your profile. An open proposal runs out after 14 days. A closed proposal is shown to the two
+  members for 30 days and deleted 90 days after it closed. Switching trading off ends your open
+  proposals. Deleting your profile deletes every proposal you are in, from the other member's
+  list too. Everything trading holds is in the copy of your data you can get in the app.</p>
+  <p><strong>What CardCapture is not part of.</strong> The app does not send cards, take payment or
+  hold anything for either side, and nothing in a collection changes unless each member confirms
+  the trade on their own phone. The community, and trading, is for collectors aged 13 and over.
+  The app's advice is to keep your address, phone number and payment details to yourself, to
+  meet somewhere public such as a card shop, and, if you are under 18, to ask a parent
+  first.</p>
+
   <h2>Camera and photos</h2>
   <p>The camera is used to scan cards and, if you ask for it, to capture the tilt and edge
   photographs the verification checks need. All of that processing happens on your device.
@@ -337,6 +373,19 @@
   a photo of every scan, whether or not you add the card, is kept on your device — the newest
   300 — and included when you export the scan log yourself. That is off unless you turn it on.
   None of these photos is ever sent anywhere by the app.</p>
+
+  <h2>Microphone and speech — only while you add cards by voice</h2>
+  <p>From version 1.6 you can add cards by saying them, for example "two Pikachu number 173 from
+  151". The app asks for the microphone and for speech recognition the first time you use it,
+  and uses the microphone only while the voice sheet is listening. If your iPhone can recognise
+  speech itself, the words are turned into text on the phone. If it cannot, iOS sends the audio
+  to Apple's speech recognition service to turn it into text, under
+  <a href="https://www.apple.com/legal/privacy/data/en/ask-siri-dictation/">Apple's terms for
+  speech recognition</a>; the sheet says which of the two it is. CardCapture itself never
+  receives the audio or the text and keeps no recording. The text is matched with the card
+  catalog on your phone, and only the cards you choose to add are saved, in your collection, as
+  a scanned card would be. You can withdraw the microphone and speech recognition permissions
+  in the iPhone's Settings at any time; the rest of the app works without them.</p>
 
   <h2>Notifications</h2>
   <p>Price alerts are <strong>local</strong> notifications, created on your device by your
@@ -359,11 +408,14 @@
   <h2>What Apple's privacy label says</h2>
   <p>From version 1.4, CardCapture's App Store page lists, under <strong>Data Linked to
   You</strong>, what the community holds for those who join it: a user ID (the username), a name
-  (the one you choose), user content (your posts and what your profile shows), photos (a profile
+  (the one you choose), user content (your posts, what your profile shows and, if you trade, your trade lists and
+  proposals), photos (a profile
   photo, if you upload one), and purchase history (that you have Pro, for the check beside your
   name). All five are used only to make the community work, and none is used to track you.
   Everything else the app handles stays on your device or names a card rather than you, which by
-  Apple's definition is not collected. The app ships a <code>PrivacyInfo.xcprivacy</code> manifest
+  Apple's definition is not collected. Speech sent to Apple's speech recognition service is
+  handled by Apple, not by CardCapture, and Apple's rules do not count it as collected by the
+  app. The app ships a <code>PrivacyInfo.xcprivacy</code> manifest
   that says the same. Before version 1.4 the page said <strong>Data Not Collected</strong>, which
   was true then: there was no community. This page is the readable version of that
   declaration.</p>
