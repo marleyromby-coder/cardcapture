@@ -1,0 +1,48 @@
+/* Features, Pricing, Help, About and Contact (pages.py): guide pages (guide.css) with a table of contents,
+   sections beside the app's own pictures, the front page's price plans, and "coming soon" notes. No script. */
+
+.site-page .article { max-width: 46rem; }
+.page-features.article, .page-pricing.article { max-width: 62rem; }
+.page-features .lede, .page-pricing .lede { max-width: 40em; }
+
+.toc { margin-top: 26px; }
+.toc ul { display: flex; flex-wrap: wrap; gap: 8px; }
+.toc a { display: inline-block; padding: 7px 12px 6px; border-radius: 999px; background: #fff; box-shadow: inset 0 0 0 1px var(--line); font-size: 15px; text-decoration: none; }
+.toc a:hover { box-shadow: inset 0 0 0 2px var(--fg); }
+
+.feat { margin-top: clamp(40px, 5vw, 64px); padding-top: clamp(26px, 3vw, 36px); border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.feat h2 { margin-top: 0; }
+.feat-text { max-width: 40em; }
+.feat .pic { margin: 22px auto 0; max-width: 240px; }
+.feat .pic img { width: 100%; height: auto; border-radius: 18px; box-shadow: 0 1px 0 var(--line), 0 10px 26px rgba(11, 13, 16, .12); }
+@media (min-width: 760px) {
+  .feat.with-pic { display: grid; grid-template-columns: minmax(0, 1fr) 250px; column-gap: clamp(32px, 5vw, 72px); align-items: start; }
+  .feat .pic { margin: 6px 0 0; max-width: none; }
+}
+
+.soon-note { margin-top: 18px; padding: 12px 14px; border-radius: 12px; background: rgba(46, 191, 179, .14); font-size: 16px; }
+.soon-note span { display: inline-block; margin-right: 6px; padding: 2px 8px 1px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 1px; }
+
+/* Pricing: the front page's plans (site.css), on paper */
+.page-pricing .plans { margin-top: clamp(32px, 4vw, 52px); }
+.page-pricing .plan h2 { margin-top: 0; font: 700 32px/1 var(--display); text-transform: uppercase; letter-spacing: .02em; }
+.page-pricing .plan-price { font-size: clamp(96px, 11vw, 170px); }
+.page-pricing .pro-prices strong { font-size: clamp(48px, 5vw, 80px); }
+.page-pricing .list li { font-size: 17px; }
+.page-pricing .packs { margin-top: clamp(40px, 5vw, 60px); border-top: 6px solid var(--fg); padding-top: 16px; }
+.page-pricing .packs h2 { margin-top: 0; }
+.page-pricing .packs p { margin-top: 10px; }
+.page-pricing .answer { margin-top: clamp(40px, 5vw, 56px); }
+.page-pricing .fineprint { margin-top: 26px; }
+@media (max-width: 760px) { .page-pricing .plans { grid-template-columns: minmax(0, 1fr); } }
+
+/* Help */
+.site-page .guide-faq { margin-top: clamp(36px, 4.5vw, 52px); scroll-margin-top: 16px; }
+.site-page .guide-faq details p + p { margin-top: -6px; }
+.site-page .guide-faq .soon-note { margin: -6px 0 18px; }
+.site-page .answer a, .site-page .guide-faq a { color: inherit; }
+
+/* Contact */
+.page-contact .facts { margin-top: 26px; }
+.page-contact .facts dd { font-weight: 500; }
+.page-contact .facts dd a { font-weight: 650; }

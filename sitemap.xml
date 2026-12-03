@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://cardcaptureapp.site/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/"/>
     <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/"/>
   </url>
   <url>
     <loc>https://cardcaptureapp.site/da/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-12-03</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/"/>
     <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/"/>
@@ -22,11 +22,11 @@
   </url>
   <url>
     <loc>https://cardcaptureapp.site/guides/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://cardcaptureapp.site/guides/pokemon-card-value-checker/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://cardcaptureapp.site/guides/delta-reign-chase-cards/</loc>
@@ -34,7 +34,7 @@
   </url>
   <url>
     <loc>https://cardcaptureapp.site/guides/is-my-pokemon-card-worth-grading/</loc>
-    <lastmod>2026-11-11</lastmod>
+    <lastmod>2026-11-19</lastmod>
   </url>
   <url>
     <loc>https://cardcaptureapp.site/press/</loc>
@@ -47,5 +47,75 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/press/"/>
     <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/press/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/press/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/features/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/features/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/features/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/features/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/features/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/features/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/features/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/pricing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/pricing/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/pricing/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/pricing/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/pricing/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/help/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/help/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/help/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/help/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/help/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/help/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/help/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/about/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/about/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/about/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/about/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/about/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/about/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/contact/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/contact/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/contact/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/contact/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/contact/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/contact/"/>
   </url>
 </urlset>

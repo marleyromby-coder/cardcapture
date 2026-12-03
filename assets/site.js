@@ -12,10 +12,10 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
   function smoother(t) { return t * t * t * (t * (t * 6 - 15) + 10); }
 
-  // Prices are written the way each language writes them: $48.00, 48,00 $.
+  // Prices are written the way each language writes them: $48.00, 48,00 $ (with a no-break space).
   function money(v, whole) {
     var s = (whole || v >= 100 ? Math.round(v).toString() : v.toFixed(2));
-    return D.lang === "da" ? s.replace(".", ",") + " $" : "$" + s;
+    return D.lang === "da" ? s.replace(".", ",") + "\u00a0$" : "$" + s;
   }
   function gradeText(v) { var s = String(v); return D.lang === "da" ? s.replace(".", ",") : s; }
 
@@ -230,8 +230,9 @@
     });
   }
 
-  // ---------- scan: it shoots by itself, and it refuses when the lamp washes the card out
-  var phone = $("#phone"), statusEl = $("#scan-status"), lampBtn = $("#lamp");
+  // ---------- scan: as in the app since 1.3, it finds the card and then waits for the shutter;
+  // it won't call the card ready when the lamp washes it out
+  var phone = $("#phone"), statusEl = $("#scan-status"), lampBtn = $("#lamp"), shutterBtn = $("#shutter");
   var scan = { phase: "wait", lamp: false, timer: 0 };
   phone.dataset.phase = "wait";
   function setPhase(p, text) { scan.phase = p; phone.dataset.phase = p; if (text) statusEl.textContent = text; }
@@ -244,11 +245,17 @@
   function lockOn() {
     if (scan.lamp) { setPhase("glare", D.scan.glare); return; }
     setPhase("hold", D.scan.hold);
-    after(1200, function () {
-      phone.classList.add("shot");
-      after(240, function () { setPhase("done"); });
-    });
+    after(1200, function () { setPhase("ready", D.scan.ready); });
   }
+  // The visitor's tap is the photo. Before a card is in the frame, or in glare, it does nothing.
+  shutterBtn.addEventListener("click", function () {
+    if (scan.phase !== "hold" && scan.phase !== "ready") return;
+    clearTimeout(scan.timer);
+    phone.classList.remove("shot");
+    void phone.offsetWidth;
+    phone.classList.add("shot");
+    after(240, function () { setPhase("done"); });
+  });
   lampBtn.addEventListener("click", function () {
     scan.lamp = !scan.lamp;
     lampBtn.setAttribute("aria-pressed", scan.lamp);
