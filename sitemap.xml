@@ -36,4 +36,16 @@
     <loc>https://cardcaptureapp.site/guides/is-my-pokemon-card-worth-grading/</loc>
     <lastmod>2026-11-11</lastmod>
   </url>
+  <url>
+    <loc>https://cardcaptureapp.site/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/press/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/press/"/>
+  </url>
+  <url>
+    <loc>https://cardcaptureapp.site/da/press/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://cardcaptureapp.site/press/"/>
+    <xhtml:link rel="alternate" hreflang="da" href="https://cardcaptureapp.site/da/press/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://cardcaptureapp.site/press/"/>
+  </url>
 </urlset>

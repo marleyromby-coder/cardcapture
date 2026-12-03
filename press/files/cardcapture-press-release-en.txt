@@ -1,0 +1,68 @@
+# CardCapture: the trading card scanner that shows its work
+
+**Scan it. Price it. Check it. And when a photo can't tell, it says so.**
+
+**Denmark, 3 December 2026.** CardCapture is a trading card scanner for iPhone and iPad, made by Marley Romby Sangill, an independent developer in Denmark. Point the camera at a card, a stack or a whole binder page, and CardCapture names the exact printing and prices it as a range from market sources, with each source and its age shown. Scanning single cards and stacks is free, with no limit.
+
+Version 1.6, out now, puts a collection's value first on a new Home, brings back a Shop tab and lets members of the app's optional community propose card trades to each other.
+
+CardCapture works with nine games, with Pokémon in English and Japanese: Pokémon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Dragon Ball Super (Fusion World), Union Arena and the Gundam Card Game. Market prices cover all of them except the Gundam Card Game, where no source is reliable yet; there the app says so rather than show a made-up number. The app is available in 11 languages.
+
+## A price you can check
+
+A card has no single true price, and CardCapture doesn't pretend it does. Every price is a range, in the user's own currency, shown with its sources and how old they are. Where no source is reliable, the app says "No reliable price yet" instead of guessing. 1st Edition, reverse holo and parallel printings are each priced as their own card. Listings in the Shop tab are eBay listings at their asking prices, with postage to the user, and they open on eBay.
+
+## AI-Grading, an estimate
+
+Before a card goes to a grading company, CardCapture can estimate its grade from photos of the front and the back, on a PSA-style and a BGS-style scale, with centering, corners, edges and surface for each side. It is CardCapture's estimate to help decide which cards are worth sending in, not a grade from PSA or Beckett. If the photos can't support an estimate, the app says what to change.
+
+## The print, checked, and the evidence shown
+
+CardCapture checks the print the way an experienced collector looks at it: the dot pattern, the ink, the type, how the foil moves when the card is tilted, and whether the printed details match that printing. The result is a probability with the evidence behind it, never a stamp. A photo can't prove that a card is genuine, and the app never claims it can.
+
+## New in 1.6
+
+- Home puts the portfolio first, with the currency beside the value and each holding's return. Insights shows where the value sits, and Pro adds how each binder, game and set has done.
+- Shop is a tab again: "For sale" shows market prices that are falling, and "Your wishes" lists eBay listings at or under the user's own price (asking prices).
+- The community has its own space with Feed, Discover, Trades and Profile, so members can propose card trades to each other.
+- Pro adds a weekly report, a valuation PDF and graded cards in the total, and a card can be listed on eBay right after AI-Grading.
+
+## Built for real collections
+
+- **Single cards and stacks:** point the camera at a card, or keep it running and lay cards down one after another.
+- **Binder pages (Pro):** one photo of a binder page, and every card on it is identified and priced.
+- **Slabs:** reads the label on PSA, CGC, Beckett, SGC and TAG slabs and links to the grader's own record.
+- **Import:** bring a collection from Collectr, TCGplayer or ManaBox as a CSV file. Anything CardCapture isn't sure of is left for the user to pick.
+- **Card Passport:** a condition record of one copy, to compare when it comes back from a grader or a trade.
+- **Trade at the table:** both sides of a trade scanned, and a scale that shows whether it is fair, within 10% either way.
+- **Community:** optional, for collectors aged 13 and over, with no private messages. Others see percent rather than amounts unless a member aged 18 or over chooses to show the value.
+- Collection value day by day, set completion, price alerts and a Home Screen widget.
+
+## Private by design
+
+No ad networks, no analytics and no tracking. A collection lives on the device and, if the user chooses, in their own private iCloud. Nothing about the user reaches CardCapture's server unless they join the community, and a profile can be deleted at any time. Links to eBay are marked as partner links.
+
+## Price and availability
+
+CardCapture is a free download for iPhone and iPad with iOS 17 or later, in 175 countries.
+
+- **Free:** scanning single cards and stacks, with no limit, and three AI-Gradings.
+- **AI-Gradings:** after the free three, one for $0.99 or five for $2.99.
+- **CardCapture Pro:** $4.99 a month or $29.99 a year, both with a one-week free trial for new subscribers, or $79.99 once for lifetime access. Pro adds unlimited AI-Gradings, binder pages in one photo, full price history, every measurement behind each check, the weekly report and the valuation PDF.
+- Magic: The Gathering and Lorcana price history is never locked.
+
+Prices are those of the U.S. App Store. The App Store shows local prices.
+
+**App Store:** https://apps.apple.com/app/id6819230257
+**Website:** https://cardcaptureapp.site/
+**Press kit (icon, logo, screenshots):** https://cardcaptureapp.site/press/
+
+## About CardCapture
+
+CardCapture is an independent app by Marley Romby Sangill, a solo developer in Denmark, and has been on the App Store since 9 November 2026. It is built on one idea: a scanner should show its work.
+
+## Media contact
+
+Marley Romby Sangill, hello@cardcaptureapp.site
+
+*CardCapture is an independent app and is not affiliated with or endorsed by the publishers of these games, the grading companies or eBay. All trademarks belong to their owners.*

@@ -1,0 +1,68 @@
+# CardCapture: kortscanneren der viser sit arbejde
+
+**Scan det. Prissæt det. Tjek det. Og når et billede ikke kan afgøre det, siger den det.**
+
+**Danmark, 3. december 2026.** CardCapture er en scanner til samlekort på iPhone og iPad, udviklet af Marley Romby Sangill, en uafhængig udvikler i Danmark. Man peger kameraet på et kort, en bunke eller en hel mappeside, og CardCapture finder det præcise tryk og prissætter det som et spænd ud fra markedskilder, hvor hver kilde og dens alder vises. Det er gratis at scanne enkelte kort og bunker, uden grænse.
+
+Version 1.6, som er ude nu, sætter samlingens værdi først på et nyt Home, giver Shop sin egen fane igen og lader medlemmer af appens valgfrie fællesskab foreslå kortbytter til hinanden.
+
+CardCapture virker med ni spil, med Pokémon på engelsk og japansk: Pokémon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Dragon Ball Super (Fusion World), Union Arena og Gundam Card Game. Der er markedspriser for dem alle undtagen Gundam Card Game, hvor ingen kilde er pålidelig endnu; dér siger appen det i stedet for at vise et opdigtet tal. Appen findes på 11 sprog.
+
+## En pris, man kan efterprøve
+
+Et kort har ikke én rigtig pris, og det lader CardCapture heller ikke som om. Hver pris er et spænd i brugerens egen valuta, vist med kilderne og hvor gamle de er. Er ingen kilde pålidelig, står der, at der endnu ikke er en pålidelig pris, i stedet for et gæt. 1. udgave, reverse holo og parallelle tryk prissættes hver for sig. Opslagene i Shop-fanen er eBay-annoncer til deres udbudspriser, med fragt til brugeren, og de åbner på eBay.
+
+## AI-Grading, et skøn
+
+Før et kort sendes til gradering, kan CardCapture skønne dets karakter ud fra billeder af forsiden og bagsiden, på en skala i PSA-stil og en i BGS-stil, med centrering, hjørner, kanter og overflade for hver side. Det er CardCaptures skøn, som hjælper med at vælge, hvilke kort der er værd at sende ind, ikke en karakter fra PSA eller Beckett. Kan billederne ikke bære et skøn, siger appen, hvad man skal gøre anderledes.
+
+## Trykket tjekket, og beviserne vist
+
+CardCapture tjekker trykket, som en erfaren samler ser på det: rasterprikkerne, blækket, typografien, hvordan folien bevæger sig, når kortet vippes, og om de trykte detaljer passer til netop det tryk. Resultatet er en sandsynlighed med beviserne bag, aldrig et stempel. Et foto kan ikke bevise, at et kort er ægte, og det påstår appen heller aldrig.
+
+## Nyt i 1.6
+
+- Home sætter porteføljen først, med valutaen ved siden af værdien og afkastet for hver beholdning. Indsigt viser, hvor værdien ligger, og Pro viser, hvordan hver mappe, hvert spil og hvert sæt har klaret sig.
+- Shop er igen en fane: "Til salg" viser markedspriser, der falder, og "Dine ønsker" viser eBay-annoncer til eller under brugerens egen pris (udbudspriser).
+- Fællesskabet har sit eget rum med Feed, Opdag, Bytte og Profil, så medlemmer kan foreslå kortbytter til hinanden.
+- Pro giver en ugentlig rapport, en værdi-PDF og graderede kort i totalen, og et kort kan sættes til salg på eBay lige efter AI-Grading.
+
+## Bygget til rigtige samlinger
+
+- **Enkelte kort og bunker:** peg kameraet på et kort, eller lad det køre og læg kortene ét efter ét.
+- **Mappesider (Pro):** ét billede af en mappeside, og hvert kort på siden genkendes og prissættes.
+- **Slabs:** læser etiketten på slabs fra PSA, CGC, Beckett, SGC og TAG og linker til graderens egen side.
+- **Import:** hent en samling fra Collectr, TCGplayer eller ManaBox som CSV-fil. Er CardCapture i tvivl, vælger brugeren selv.
+- **Kortpas:** en tilstandsrapport over ét bestemt eksemplar, som kan sammenlignes, når kortet kommer retur fra gradering eller en byttehandel.
+- **Byttehandel ved bordet:** begge sider af byttet scannes, og en vægt viser, om det er fair, inden for 10 % begge veje.
+- **Fællesskab:** valgfrit, for samlere fra 13 år, uden private beskeder. Andre ser procent i stedet for beløb, medmindre et medlem på 18 år eller derover vælger at vise værdien.
+- Samlingens værdi dag for dag, sæt-komplethed, prisalarmer og en widget til hjemmeskærmen.
+
+## Privat fra starten
+
+Ingen annoncenetværk, ingen analytics og ingen tracking. Samlingen ligger på enheden og, hvis brugeren vil, i brugerens eget private iCloud. Intet om brugeren når CardCaptures server, medmindre man melder sig ind i fællesskabet, og en profil kan slettes når som helst. Links til eBay er mærket som partnerlinks.
+
+## Pris og tilgængelighed
+
+CardCapture er gratis at hente til iPhone og iPad med iOS 17 eller nyere, i 175 lande.
+
+- **Gratis:** scanning af enkelte kort og bunker, uden grænse, og tre AI-Gradings.
+- **AI-Gradings:** efter de tre gratis, én for 0,99 $ eller fem for 2,99 $.
+- **CardCapture Pro:** 4,99 $ om måneden eller 29,99 $ om året, begge med en uges gratis prøve for nye abonnenter, eller 79,99 $ én gang for livstid. Pro giver ubegrænset AI-Grading, mappesider i ét billede, fuld prishistorik, hver måling bag hvert tjek, den ugentlige rapport og værdi-PDF'en.
+- Prishistorikken for Magic: The Gathering og Lorcana er aldrig låst.
+
+Priserne er fra den amerikanske App Store. App Store viser de lokale priser.
+
+**App Store:** https://apps.apple.com/app/id6819230257
+**Hjemmeside:** https://cardcaptureapp.site/da/
+**Pressekit (ikon, logo, skærmbilleder):** https://cardcaptureapp.site/da/press/
+
+## Om CardCapture
+
+CardCapture er en uafhængig app udviklet af Marley Romby Sangill, en soloudvikler i Danmark, og har været i App Store siden 9. november 2026. Den er bygget på én idé: en scanner skal vise sit arbejde.
+
+## Pressekontakt
+
+Marley Romby Sangill, hello@cardcaptureapp.site
+
+*CardCapture er en uafhængig app og er ikke tilknyttet eller godkendt af udgiverne af spillene, graderingsfirmaerne eller eBay. Alle varemærker tilhører deres ejere.*
