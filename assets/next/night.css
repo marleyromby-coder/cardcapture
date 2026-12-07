@@ -1,0 +1,73 @@
+/* The subpages (Features, Pricing, Help, About, Contact, Press, Guides) in the new home's dark room, 2026-12-06.
+   Loaded after site.css, guide.css and pages.css/press.css: it re-points their tokens and restyles their parts,
+   and changes no words. Same faces as the home: SF Pro Display for headings, set tight, SF Pro for text, SF Mono for labels. */
+
+body.guide[data-bg] {
+  --night: #07090a; --panel: #0d1213; --paper-2: #eef1ee; --mute: #98a29e; --faint: #7d8783; --tealx: #45d6c4; --pinkx: #ff8db0;
+  --serif: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --bg: var(--night); --fg: #eef1ee; --soft: rgba(238, 241, 238, .64); --line: rgba(238, 241, 238, .12);
+  background: var(--night); color: var(--fg); font-size: 17px; line-height: 1.6;
+}
+body.guide ::selection { background: rgba(69, 214, 196, .35); }
+body.guide :focus-visible { outline: 2px solid var(--tealx); outline-offset: 3px; border-radius: 6px; }
+
+/* the bar: the home's header */
+.guide .bar { position: sticky; top: 0; z-index: 50; padding: 14px var(--gutter); border-bottom: 1px solid var(--line);
+  background: rgba(7, 9, 10, .76); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.guide .brand { font-weight: 600; }
+.guide .site-nav { font-weight: 400; font-size: 14px; }
+.guide .site-nav a, .guide .lang { color: var(--mute); }
+.guide .site-nav a:hover, .guide .site-nav a[aria-current="page"] { color: var(--fg); text-decoration: none; }
+.guide .site-nav a[aria-current="page"] { box-shadow: inset 0 -1.5px 0 var(--tealx); }
+.guide .lang { font-size: 14px; }
+.guide .get { font: 600 14px/1 var(--body); text-transform: none; letter-spacing: 0; background: var(--paper-2); color: var(--night); padding: 9px 14px; border-radius: 999px; }
+
+/* type */
+.guide .article h1, .guide .article h2, .guide .answer h2, .guide .app h2, .guide .closing h2, .guide .calc h2 {
+  font-family: var(--serif); font-weight: 700; text-transform: none; letter-spacing: -.04em; }
+.guide .article h1 { font-size: clamp(42px, 6vw, 76px); line-height: 1.02; }
+.guide .article h2 { font-size: clamp(28px, 3.2vw, 40px); line-height: 1.08; }
+.guide .article .lede { color: var(--mute); }
+.guide .crumbs { font: 12px/1.4 var(--mono); letter-spacing: .06em; color: var(--faint); }
+.guide .article a { text-decoration-color: rgba(69, 214, 196, .6); }
+.guide .article a:hover { color: var(--tealx); }
+.guide .article th { font: 600 11px/1.3 var(--mono); letter-spacing: .1em; color: var(--faint); }
+
+/* panels that were white on paper */
+.guide .answer, .guide .calc, .guide .related a, .guide .toc a, .guide .scale span {
+  background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); color: var(--fg); }
+.guide .related a:hover, .guide .toc a:hover { box-shadow: inset 0 0 0 1px rgba(69, 214, 196, .6); }
+.guide .toc a { font-size: 14px; }
+.guide .calc input { background: var(--night); color: var(--fg); }
+.guide .calc-out, .guide .soon-note { background: rgba(69, 214, 196, .10); }
+.guide .soon-note span { background: var(--tealx); color: var(--night); }
+.guide .app { background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.guide .closing { background: var(--paper-2); color: var(--night); }
+.guide .closing .store { background: var(--night); color: var(--paper-2); }
+
+/* the App Store button: the home's pill */
+.guide .store { font: 600 16px/1 var(--body); text-transform: none; letter-spacing: 0; padding: 15px 22px; border-radius: 999px; background: var(--paper-2); color: var(--night); }
+.guide .app .store { background: var(--tealx); color: var(--night); }
+.guide .cta-row .store { font-size: 16px; padding: 15px 22px; }
+
+/* features: the app's pictures as pocketed screens */
+.guide .feat { border-top-color: var(--line); }
+.guide .feat .pic img { border-radius: 16px; box-shadow: 0 0 0 9px rgba(255, 255, 255, .022), 0 0 0 10px rgba(255, 255, 255, .07), 0 24px 50px -24px rgba(0, 0, 0, .9); }
+
+/* pricing: Free on the dark, Pro as the light card */
+.guide .plan-price, .guide .pro-prices strong { font-family: var(--serif); font-weight: 700; text-transform: none; letter-spacing: -.03em; }
+.page-pricing .plan h2, .guide .plan h3 { font: 600 15px/1.2 var(--body); text-transform: none; letter-spacing: .01em; }
+.guide .plan { border-top: 0; padding: clamp(24px, 3vw, 40px); border-radius: 26px; background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+.guide .plan + .plan { background: var(--paper-2); color: var(--night); --soft: rgba(7, 9, 10, .62); --line: rgba(7, 9, 10, .14); }
+.page-pricing .plan-price { font-size: clamp(72px, 8vw, 120px); }
+.page-pricing .pro-prices strong { font-size: clamp(38px, 4vw, 56px); }
+.page-pricing .packs { border-top: 1px solid var(--line); }
+
+/* FAQ */
+.guide .guide-faq summary { font: 600 clamp(18px, 1.6vw, 21px)/1.3 var(--serif); letter-spacing: -.01em; }
+.guide .guide-faq details p { color: var(--mute); }
+
+/* footer */
+.guide .foot { background: var(--night); border-top: 1px solid var(--line); color: var(--faint); }
+.guide .foot nav { color: var(--mute); font-size: 14px; }
