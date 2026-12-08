@@ -18,10 +18,13 @@ function roundedMask(w, h, r) {
 }
 // a soft diagonal band of light; it slides across a card as the card turns (the printed foil catching the room)
 function sheenTexture() {
+  // a narrow foil shine: a soft band of teal, violet, white, pink and gold that slides across the card. It adds
+  // colour, never a wash of light (the old lacquer mirrored the room and could blind a card; Marley 12-08)
   const c = document.createElement("canvas"); c.width = 512; c.height = 512;
   const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 512, 512);
   g.addColorStop(0.0, "rgba(255,255,255,0)"); g.addColorStop(0.40, "rgba(255,255,255,0)");
-  g.addColorStop(0.47, "rgba(200,255,246,0.55)"); g.addColorStop(0.5, "rgba(255,255,255,0.9)"); g.addColorStop(0.53, "rgba(255,214,236,0.55)");
+  g.addColorStop(0.445, "rgba(110,235,220,0.32)"); g.addColorStop(0.475, "rgba(190,175,255,0.5)"); g.addColorStop(0.5, "rgba(255,255,255,0.55)");
+  g.addColorStop(0.525, "rgba(255,170,215,0.5)"); g.addColorStop(0.555, "rgba(255,215,140,0.3)");
   g.addColorStop(0.60, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)");
   x.fillStyle = g; x.fillRect(0, 0, 512, 512);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(0.5, 0.5);
@@ -82,7 +85,7 @@ function start() {
     sheen.position.z = 0.007;
     const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.25, 1.5), new THREE.MeshBasicMaterial({ map: shadowTex, transparent: true, depthWrite: false, toneMapped: false }));
     shadow.position.set(0.0, -0.06, -0.03);
-    g.add(shadow, slab, face, lacquer, sheen);
+    g.add(shadow, slab, face, sheen);   // no lacquer: it mirrored the room and blinded cards
     g.rotation.order = "ZYX";
     scene.add(g);
     return { g, face, lacquer, shadow, sheen, sheenMap };
@@ -124,7 +127,7 @@ function start() {
       // the band of light: where it sits follows how the card is turned (and, while scanned, the scan line)
       const turnK = c.g.rotation.y * 1.6 - c.g.rotation.x * 1.2 + (i === act ? (actU - 0.5) * 0.5 : 0);
       c.sheenMap.offset.set(0.25 - turnK, 0.25 - turnK);
-      c.sheen.material.opacity = op * (i === act ? 0.2 : 0.1);
+      c.sheen.material.opacity = op * (i === act ? 0.42 : 0.26);
       c.shadow.material.opacity = op * (0.55 + 0.35 * (i === act ? 1 : 0)) * (1 - fin * 0.6);
     });
     // the scan light rides the scan line down the card being read
@@ -132,7 +135,7 @@ function start() {
     if (sw > 0 && sw < 1 && C) {
       const yy = C[1] - ch / 2 + ch * (1 - Math.pow(1 - sw, 3));
       scanLight.position.set(C[0] - W / 2, H / 2 - yy, ch * 0.35);
-      scanLight.intensity = Math.sin(Math.PI * sw) * 3.0;
+      scanLight.intensity = Math.sin(Math.PI * sw) * 1.2;
     } else scanLight.intensity = 0;
     gl.render(scene, cam);
     if (!shown) { shown = true; deckEl.classList.add("gl-on"); }

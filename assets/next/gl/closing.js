@@ -6,6 +6,18 @@ import * as THREE from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 
+function shineTexture() {
+  // a narrow foil shine: a soft band of teal, violet, white, pink and gold that slides across the card. It adds
+  // colour, never a wash of light (the old lacquer mirrored the room and could blind a card; Marley 12-08)
+  const c = document.createElement("canvas"); c.width = 512; c.height = 512;
+  const x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 512, 512);
+  g.addColorStop(0.0, "rgba(255,255,255,0)"); g.addColorStop(0.40, "rgba(255,255,255,0)");
+  g.addColorStop(0.445, "rgba(110,235,220,0.32)"); g.addColorStop(0.475, "rgba(190,175,255,0.5)"); g.addColorStop(0.5, "rgba(255,255,255,0.55)");
+  g.addColorStop(0.525, "rgba(255,170,215,0.5)"); g.addColorStop(0.555, "rgba(255,215,140,0.3)");
+  g.addColorStop(0.60, "rgba(255,255,255,0)"); g.addColorStop(1, "rgba(255,255,255,0)");
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  return new THREE.CanvasTexture(c);
+}
 const fan = document.querySelector(".closing .cfan");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -43,15 +55,17 @@ function start() {
     const g = new THREE.Group(), pivot = new THREE.Group();
     const face = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: tex, alphaMap: mask, alphaTest: 0.5, toneMapped: false }));
     face.position.z = 0.0062;
-    const lacquer = new THREE.Mesh(faceGeo, new THREE.MeshPhysicalMaterial({ color: 0, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.06,
-      iridescence: 0.5, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520], alphaMap: mask, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
-    lacquer.position.z = 0.0066;
-    g.add(new THREE.Mesh(body, edge), face, lacquer);
+    // a foil shine instead of a lacquer (the lacquer mirrored the room and could blind a card)
+    const sheenMap = shineTexture(); sheenMap.repeat.set(0.5, 0.5);
+    const sheen = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ map: sheenMap, alphaMap: mask, transparent: true, opacity: 0.3,
+      blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+    sheen.position.z = 0.0066;
+    g.add(new THREE.Mesh(body, edge), face, sheen);
     g.position.y = 0.62;            // fanned around a point below the cards, like a hand of cards
     pivot.add(g); scene.add(pivot);
     const k = i - mid, dim = 1 - Math.abs(k) * 0.2;
     face.material.color.setScalar(dim);
-    return { pivot, g, k, at: DEAL[order.indexOf(i)] };
+    return { pivot, g, k, sheenMap, at: DEAL[order.indexOf(i)] };
   });
 
   const resize = () => {
@@ -76,6 +90,7 @@ function start() {
       c.g.scale.setScalar(press * (hero ? 1.06 : 1));
       c.g.visible = t >= c.at;
     });
+    cards.forEach((c) => { const o = 0.3 - c.g.rotation.y * 0.9 - c.pivot.rotation.z * 0.6 + Math.sin(t * 0.22 + c.k) * 0.3; c.sheenMap.offset.set(o, o); });
     gl.render(scene, cam);
     fan.classList.add("gl-on");
     if (!reduce) queue();

@@ -22,7 +22,9 @@ const quintInOut = (t) => (t < 0.5 ? 16 * t ** 5 : 1 - Math.pow(-2 * t + 2, 5) /
 const HEAD = [0.15, 0.85];                                 // "And now," then "a community."
 const DEAL = [1.25, 1.68, 2.03, 2.31, 2.53, 2.82];         // shrinking intervals; You lands last
 const FLIGHT = 0.8;
-const LINKS = [[0, 5], [1, 5], [2, 5], [3, 5], [4, 5], [0, 2], [3, 2], [4, 0]];   // who follows whom
+// who follows whom, chosen per arrangement so no thread crosses a face: neighbours, and the arc over You
+const LINKS_WIDE = [[1, 5], [2, 5], [0, 1], [3, 2], [1, 2]];
+const LINKS_TALL = [[2, 5], [3, 5], [0, 1], [0, 5], [1, 5], [4, 5]];
 const LINES_AT = 3.45, YOU_AT = 5.6, IRIS_AT = 7.4, IRIS = 0.9, END = 9.0;
 
 if (sec) { try { start(); } catch (e) { sec.classList.add("t-flat"); } }
@@ -84,14 +86,17 @@ function start() {
   const TILES = MEMBERS.map((m) => {
     const g = new THREE.Group();
     const slab = new THREE.Mesh(slabGeo, new THREE.MeshPhysicalMaterial({ color: 0x1c1238, roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.12 }));
-    const face = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false, opacity: 0 }));
+    const face = new THREE.Mesh(faceGeo, new THREE.MeshBasicMaterial({ transparent: true, alphaTest: 0.5, toneMapped: false, opacity: 0 }));
     face.position.z = 0.062; g.add(slab, face); g.visible = false; scene.add(g);
     tileTexture(m).then((t) => { face.material.map = t; face.material.opacity = 1; face.material.needsUpdate = true; dirty = true; queue(); });
     return g;
   });
   const AVATAR = new THREE.Vector3(0, 4 * (0.5 - 300 / 1200), 0.07);
   const NS = "http://www.w3.org/2000/svg";
-  const LINES = LINKS.map(() => { const l = document.createElementNS(NS, "line"); svg.appendChild(l); return l; });
+  const LINES = LINKS_TALL.map(() => {
+    const p = document.createElementNS(NS, "path"), d = document.createElementNS(NS, "circle");
+    p.setAttribute("pathLength", "1"); d.setAttribute("r", "4"); svg.append(p, d); return [p, d];
+  });
 
   // two arrangements: the film's arc on a wide screen, three rows on a tall one
   const ARC = [[-7.3, -0.55, -1.7, 0.30], [-4.4, -0.2, -0.55, 0.16], [4.4, -0.2, -0.55, -0.16], [7.3, -0.55, -1.7, -0.30], [0, 1.6, -3.2, 0], [0, -0.75, 1.1, 0]];
@@ -109,6 +114,8 @@ function start() {
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
     return true;
   };
+  const RIM = new THREE.Vector3(0.66, 4 * (0.5 - 300 / 1200), 0.07);
+  const rimPx = (i) => { const v = RIM.clone().applyMatrix4(TILES[i].matrixWorld).project(cam), [cx] = onScreen(i); return Math.abs((v.x + 1) / 2 * W - cx); };
   const onScreen = (i) => {
     const v = AVATAR.clone().applyMatrix4(TILES[i].matrixWorld).project(cam);
     return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H];
@@ -129,21 +136,31 @@ function start() {
       g.position.set(lerp(0, sx, e), lerp(-9, sy, e) + Math.sin(u * 0.7 + i * 1.3) * 0.05 * f + hero * 0.55, lerp(-14, sz, e) + hero * (tall ? 2.0 : 2.1));
       g.rotation.set(lerp(-1.1, 0, e), lerp(i % 2 ? 0.7 : -0.7, ry, e) + Math.sin(u * 0.5 + i) * 0.015 * f, lerp(i % 2 ? -0.5 : 0.5, 0, e));
       g.scale.setScalar(press);
-      g.visible = u >= DEAL[i];
+      g.visible = u >= DEAL[i] && (tall || i !== 4);
     });
     scene.updateMatrixWorld();
     const youD = cam.position.distanceTo(TILES[5].position);
     const pull = expoInOut(clamp((u - (YOU_AT - 0.1)) / 1.2));
     post.dof.focus = lerp(cam.position.distanceTo(new THREE.Vector3(0, 0, -0.5)), youD, pull);
-    post.dof.aper = 900 * (H * gl.getPixelRatio() / 1080);
-    post.dof.maxCoc = lerp(4, 10, pull) * (H * gl.getPixelRatio() / 1080);
+    post.dof.aper = 520 * (H * gl.getPixelRatio() / 1080);
+    post.dof.maxCoc = lerp(1.2, 3, pull) * (H * gl.getPixelRatio() / 1080);
     paintBg(expoInOut(clamp(u / 1.1)));
     post.composer.render();
-    LINKS.forEach(([a, b], j) => {
-      const [x1, y1] = onScreen(a), [x2, y2] = onScreen(b), l = LINES[j];
-      const d = expoOut(clamp((u - LINES_AT - j * 0.13) / 0.7)), fade = 1 - clamp((u - (YOU_AT - 0.6)) / 0.8);
-      l.setAttribute("x1", x1); l.setAttribute("y1", y1); l.setAttribute("x2", lerp(x1, x2, d)); l.setAttribute("y2", lerp(y1, y2, d));
-      l.style.opacity = d > 0 ? fade : 0;
+    const links = tall ? LINKS_TALL : LINKS_WIDE;
+    LINES.forEach(([p, dot], j) => {
+      if (j >= links.length) { p.style.opacity = dot.style.opacity = 0; return; }
+      const [a, b] = links[j];
+      let [x1, y1] = onScreen(a), [x2, y2] = onScreen(b);
+      const L = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / L, uy = (y2 - y1) / L, r1 = rimPx(a) + 5, r2 = rimPx(b) + 5;
+      x1 += ux * r1; y1 += uy * r1; x2 -= ux * r2; y2 -= uy * r2;
+      let nx = uy, ny = -ux; if (ny > 0 || (ny === 0 && nx > 0)) { nx = -nx; ny = -ny; }   // bow upwards (or outwards)
+      const bow = Math.min(0.3 * L, 110), cx = (x1 + x2) / 2 + nx * bow, cy = (y1 + y2) / 2 + ny * bow;
+      const d = expoOut(clamp((u - LINES_AT - j * 0.18) / 0.8)), keep = 1 - 0.5 * clamp((u - (YOU_AT - 0.4)) / 0.8);
+      p.setAttribute("d", `M${x1.toFixed(1)} ${y1.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}`);
+      p.style.strokeDashoffset = (1 - d).toFixed(4);
+      p.style.opacity = d > 0 ? keep : 0;
+      dot.setAttribute("cx", x2.toFixed(1)); dot.setAttribute("cy", y2.toFixed(1));
+      dot.style.opacity = d > 0.97 ? keep : 0;
     });
     lines1.forEach((el, i) => el.classList.toggle("in", u >= HEAD[i]));
     // the iris: a circle opens on your avatar and travels to your avatar in the app's top bar

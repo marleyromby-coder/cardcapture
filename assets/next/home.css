@@ -129,7 +129,7 @@ ul, ol { padding: 0; list-style: none; }
 .dcard .dface { position: absolute; inset: 0; border-radius: 4.6% / 3.3%; overflow: hidden; background: #101214; box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .06); }
 .dcard img { width: 100%; height: 100%; object-fit: cover; }
 .dcard .dface i { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: screen; opacity: .9;
-  background: radial-gradient(55% 40% at var(--mx, 35%) var(--my, 22%), rgba(255, 255, 255, .22), transparent 70%), linear-gradient(115deg, transparent 30%, rgba(69, 214, 196, .14) 43%, rgba(255, 141, 176, .14) 50%, rgba(255, 220, 120, .12) 57%, transparent 68%);
+  background: radial-gradient(55% 40% at var(--mx, 35%) var(--my, 22%), rgba(255, 255, 255, .08), transparent 70%), linear-gradient(115deg, transparent 30%, rgba(69, 214, 196, .14) 43%, rgba(255, 141, 176, .14) 50%, rgba(255, 220, 120, .12) 57%, transparent 68%);
   background-size: 100% 100%, 260% 260%; background-position: 0 0, var(--hx, 70%) var(--hy, 50%); }
 .dchip { position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%); font: 600 13px/1 var(--mono); color: var(--night); background: var(--paper); padding: 6px 8px 5px; border-radius: 8px; white-space: nowrap; opacity: 0; }
 .dmarks { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
@@ -259,7 +259,7 @@ ul, ol { padding: 0; list-style: none; }
 .sleeve i {      /* the plastic: a soft sheen that follows the pointer, and a rainbow only at the angle of the light */
   position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
   background:
-    radial-gradient(60% 45% at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, .16), transparent 70%),
+    radial-gradient(60% 45% at var(--mx, 30%) var(--my, 20%), rgba(255, 255, 255, .07), transparent 70%),
     linear-gradient(115deg, transparent 30%, rgba(69, 214, 196, .0) 38%, rgba(69, 214, 196, .10) 44%, rgba(255, 141, 176, .10) 50%, rgba(255, 220, 120, .08) 56%, transparent 64%);
   background-size: 100% 100%, 260% 260%; background-position: 0 0, var(--hx, 80%) var(--hy, 50%);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .09); mix-blend-mode: screen; transition: opacity .4s; opacity: .7;
@@ -294,7 +294,7 @@ ul, ol { padding: 0; list-style: none; }
 .gov .o-corners circle { stroke-dasharray: 6 9; }
 .gov .o-edges path { stroke-dasharray: 2 12; stroke-width: 5; }
 .gov .o-surface rect { stroke-dasharray: 10 10; }
-.gsheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .34) 50%, transparent 62%); background-size: 260% 100%; }
+.gsheen { position: absolute; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen; background: linear-gradient(105deg, transparent 42%, rgba(110, 235, 220, .14) 46%, rgba(255, 255, 255, .2) 50%, rgba(255, 170, 215, .14) 54%, transparent 58%); background-size: 260% 100%; }
 .gbox[data-k="centering"] .o-centering, .gbox[data-k="corners"] .o-corners, .gbox[data-k="edges"] .o-edges, .gbox[data-k="surface"] .o-surface { opacity: 1; }
 /* each measurement brings its part of the card up close */
 .gbox[data-k="corners"] .gcard img, .gbox[data-k="corners"] .gov { transform: scale(2.7) translate(-63%, 0); }
@@ -539,7 +539,8 @@ details p { color: var(--mute); padding: 0 0 26px; max-width: 46em; }
 .tstick { --tk: 0; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
 .tgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .tlinks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.tlinks line { stroke: rgba(236, 226, 255, .42); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
+.tlinks path { fill: none; stroke: rgba(255, 196, 218, .92); stroke-width: 2.25; stroke-linecap: round; stroke-dasharray: 1 1; opacity: 0; }
+.tlinks circle { fill: #ff8db0; opacity: 0; }
 .thead { position: absolute; left: 0; right: 0; top: max(84px, 9vh); text-align: center; pointer-events: none; }
 .tl { margin: 0; overflow: hidden; font-size: clamp(40px, 5.8vw, 92px); line-height: 1.02; padding-bottom: .06em; }
 .tl span { display: inline-block; transform: translateY(105%); transition: transform .9s var(--ease); }
@@ -583,3 +584,31 @@ h2.mask.in .w > span, .nojs h2.mask .w > span { transform: none; }
 /* ---------- the closing fan, dealt in 3D (assets/gl/closing.js) ---------- */
 .cgl { position: absolute; left: -40%; top: -45%; width: 180%; max-width: none; height: 157%; pointer-events: none; }
 .cfan.gl-on img { visibility: hidden; }
+
+/* ---------- feature intros in the turn's grammar (assets/gl/intro.js) ---------- */
+.xintro { display: none; }
+.xintro.i-gl { display: block; position: relative; height: 340vh; }
+.istick { --ik: 0; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
+.igl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ilinks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.ilinks path { fill: none; stroke: rgba(196, 255, 244, .92); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 1; opacity: 0; }
+.ilinks circle { fill: var(--teal); opacity: 0; }
+.ilinks .ibrk { stroke: var(--teal); stroke-width: 3; stroke-dasharray: none; stroke-linecap: square; }
+.ilinks .itrail { stroke: rgba(196, 255, 244, .75); stroke-width: 2; }
+.ilinks .iring { fill: none; stroke: var(--teal); stroke-width: 2; }
+.ilabels { position: absolute; inset: 0; pointer-events: none; }
+.ichip { position: absolute; transform: translate(-50%, -50%) scale(.7); opacity: 0; transition: opacity .35s var(--ease), transform .5s var(--ease);
+  font: 600 13px/1 var(--display); letter-spacing: -.01em; color: var(--paper); background: rgba(7, 14, 13, .86); border: 1px solid rgba(69, 214, 196, .55);
+  border-radius: 999px; padding: 7px 10px 6px; white-space: nowrap; }
+.ichip.in { opacity: 1; transform: translate(-50%, -50%); }
+.iacc { color: var(--teal); }
+.iend { position: absolute; left: 0; right: 0; bottom: max(26px, 5vh); text-align: center; pointer-events: none; }
+.iend > * { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.xintro.i-done .iend > * { opacity: 1; transform: none; } .xintro.i-done .iend > :nth-child(2) { transition-delay: .1s; }
+.itot { margin: 0 0 6px; display: inline-flex; align-items: baseline; gap: 14px; color: var(--mute); font-size: 15px; }
+.itot b { color: var(--paper); font-size: clamp(30px, 3.4vw, 46px); letter-spacing: -.03em; }
+.igr { gap: 34px; } .igr span { display: inline-flex; align-items: baseline; gap: 10px; } .igr b { color: var(--teal); } .igr i { font-style: normal; }
+.inote { margin: 0; font-size: 13px; color: rgba(238, 241, 238, .6); }
+.inote .promark { vertical-align: -3px; }
+@media (max-aspect-ratio: 21/20) { .ichip { font-size: 11px; padding: 5px 7px 4px; } .igr { gap: 18px; flex-wrap: wrap; justify-content: center; } }
+@media (prefers-reduced-motion: reduce) { .ichip, .iend > * { transition: none; } }
