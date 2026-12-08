@@ -528,3 +528,58 @@ details p { color: var(--mute); padding: 0 0 26px; max-width: 46em; }
   .sleeve, .store, .hint i { transition: none; animation: none; }
   .col { transform: none !important; }
 }
+
+/* ---------- 3D (assets/gl/): the deck's cards in real light ---------- */
+.dgl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .6s var(--ease); }
+.deck.gl-on .dgl { opacity: 1; }
+.deck.gl-on .dface { opacity: 0; transition: opacity .5s .2s; }
+
+/* ---------- the turn: "And now, a community." (from the app film) ---------- */
+.turn { position: relative; height: 420vh; }
+.tstick { --tk: 0; position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--night); }
+.tgl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.tlinks { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tlinks line { stroke: rgba(236, 226, 255, .42); stroke-width: 1.5; stroke-linecap: round; opacity: 0; }
+.thead { position: absolute; left: 0; right: 0; top: max(84px, 9vh); text-align: center; pointer-events: none; }
+.tl { margin: 0; overflow: hidden; font-size: clamp(40px, 5.8vw, 92px); line-height: 1.02; padding-bottom: .06em; }
+.tl span { display: inline-block; transform: translateY(105%); transition: transform .9s var(--ease); }
+.tl.in span { transform: none; }
+.tpink { color: var(--pink); }
+.tfeed { position: absolute; inset: 0; visibility: hidden; display: flex; align-items: center;
+  background: radial-gradient(75% 65% at 55% 28%, #4a2a86 0%, #2a1753 52%, #140b2a 100%); }
+.tgrid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(32px, 6vw, 120px); align-items: center; width: 100%; }
+.tcopy { margin: 0; text-align: left; }
+.tcopy .kicker { color: var(--pink); }
+.tphone { position: relative; height: min(78vh, 760px); aspect-ratio: 1350 / 2760; }
+.tscr { position: absolute; inset: 0; background: #000; -webkit-mask: url("phone/mask.png") 0 0 / 100% 100%; mask: url("phone/mask.png") 0 0 / 100% 100%; }
+.tscr video { position: absolute; left: 5.3333%; top: 2.5%; width: 89.3333%; height: 95%; object-fit: cover; display: block; }
+.tbz { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tfine { position: absolute; left: var(--g, 24px); bottom: 18px; margin: 0; font-size: 12px; color: rgba(238, 241, 238, .5); }
+.turn:not(.t-gl) .tfeed { visibility: visible; }            /* no 3D: the feed panel on its own */
+.turn:not(.t-gl) { height: auto; } .turn:not(.t-gl) .tstick { position: relative; height: auto; min-height: 100svh; }
+.turn:not(.t-gl) .thead, .turn:not(.t-gl) .tgl { display: none; }
+.turn:not(.t-gl) .tfeed { position: relative; min-height: 100svh; padding: 90px 0; }
+.community { background: linear-gradient(#140b2a, var(--night) 70%); }
+@media (max-aspect-ratio: 21/20) {
+  .tgrid { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: 22px; }
+  .tcopy { text-align: center; } .tcopy .intro { display: none; }
+  .tcopy h2 { font-size: clamp(30px, 8vw, 46px); }
+  .tphone { height: min(52svh, 560px); }
+  .thead { top: max(76px, 8svh); }
+}
+.turn.t-gl .tcopy > * { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .9s var(--ease); }
+.turn.t-gl.t-done .tcopy > * { opacity: 1; transform: none; }
+.turn.t-gl.t-done .tcopy > :nth-child(2) { transition-delay: .08s; } .turn.t-gl.t-done .tcopy > :nth-child(3) { transition-delay: .16s; }
+
+/* ---------- headlines: word by word out of a mask (the film's type) ---------- */
+h2.mask .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+h2.mask .w > span { display: inline-block; transform: translateY(108%); transition: transform 1s var(--ease); }
+h2.mask.in .w > span, .nojs h2.mask .w > span { transform: none; }
+@media (prefers-reduced-motion: reduce) { h2.mask .w > span { transform: none; transition: none; } }
+
+/* ---------- the app, live, inside a sleeve ---------- */
+.sleeve video.live { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+
+/* ---------- the closing fan, dealt in 3D (assets/gl/closing.js) ---------- */
+.cgl { position: absolute; left: -40%; top: -45%; width: 180%; max-width: none; height: 157%; pointer-events: none; }
+.cfan.gl-on img { visibility: hidden; }

@@ -68,6 +68,7 @@
       const gy = (i) => gy0 + Math.floor(i / cols) * gh * rowF;
       const timeU = reduce ? .7 : .3 + clamp((now() - t0 - 400) / 1700) * .34;   // the first card is scanned as the page opens
       let busy = !reduce && now() - t0 < 2300, act = -1, actU = 0, target = 0;
+      const st = [];
       cards.forEach((c, i) => {
         const u = (p - S0 - i * seg) / seg, ue = i === 0 ? Math.max(u, timeU) : u;
         let x = pile[0] + ((i * 37) % 5 - 2) * cw * .012, y = pile[1] - (M - i) * 1.4, rot = 5 + ((i * 53) % 13) - 6, sc = .46, op = 1, z = M - i, tilt = 0;
@@ -87,6 +88,8 @@
         }
         if (fin > 0) { x = mix(x, gx(i), fin); y = mix(y, gy(i), fin); rot = mix(rot, 0, fin); sc = mix(sc, gs, fin); op = mix(op, 1, fin); tilt *= 1 - fin; }
         c.style.zIndex = z; c.style.opacity = op.toFixed(3);
+        // the 3D layer (gl.js) draws the same card where the page put it, with real light on it
+        st[i] = [x, y, rot, sc, op, z, ptr[0] * 9 * tilt, -ptr[1] * 7 * tilt, i < N ? clamp((p - S0 - i * seg) / seg) : 0, fin];
         c.style.transform = `translate3d(${(x - cw / 2).toFixed(1)}px, ${(y - ch / 2).toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg) rotateY(${(ptr[0] * 9 * tilt).toFixed(2)}deg) rotateX(${(-ptr[1] * 7 * tilt).toFixed(2)}deg) scale(${sc.toFixed(4)})`;
         chips[i].style.opacity = fin.toFixed(3);
         chips[i].style.transform = `translateX(-50%) scale(${(1 / Math.max(sc, .2) * (wide ? 1 : danish ? .66 : .8)).toFixed(3)})`;
@@ -123,6 +126,8 @@
       lock.style.opacity = lv.toFixed(3); totalEl.parentNode.style.opacity = wide ? (1 - lv).toFixed(3) : ""; lock.style.transform = `translateY(${((1 - lv) * 24).toFixed(1)}px)`;
       lock.classList.toggle("on", lv > .6);
       hint.classList.toggle("gone", p > .02);
+      window.__ccDeck = { W, H, cw, ch, st, act, actU, C };
+      dispatchEvent(new Event("ccdeck"));
       return busy;
     };
     return { el, paint, start: () => {}, resize: () => {} };
@@ -360,8 +365,28 @@
 
   /* ---------- the sections below the film settle in as they arrive ---------- */
   if (!reduce && "IntersectionObserver" in window) {
-    const els = document.querySelectorAll(".work .sec, .features .sec, .binder, .games, .grade .sec, .gbox, .community .sec, .pricing .sec, .plans, .faq h2, .closing h2");
+    // headlines rise word by word out of a mask; what follows them settles in a beat later
     const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -12% 0px" });
-    els.forEach((el) => { el.classList.add("rv"); io.observe(el); });
+    document.querySelectorAll("h2.mask").forEach((h) => {
+      h.querySelectorAll(".w > span").forEach((w, i) => w.style.transitionDelay = (i * 55) + "ms");
+      if (!h.closest(".tfeed")) io.observe(h);
+    });
+    const els = document.querySelectorAll(".work .sec > :not(h2), .features .sec > :not(h2), .binder, .games, .grade .sec > :not(h2), .gbox, .pricing .sec > :not(h2), .plans");
+    els.forEach((el, i) => { el.classList.add("rv"); io.observe(el); });
+  }
+  // the turn's headline in the feed panel rises when the circle has opened
+  const tfeedH = document.querySelector(".tfeed h2.mask");
+  if (tfeedH) new MutationObserver(() => tfeedH.classList.toggle("in", document.getElementById("turn").classList.contains("t-done") || !document.getElementById("turn").classList.contains("t-gl")))
+    .observe(document.getElementById("turn"), { attributes: true, attributeFilter: ["class"] });
+
+  /* ---------- the app itself, live, in the pockets that have a recording: playing only while on screen ---------- */
+  const lives = [...document.querySelectorAll("video.live")];
+  if (lives.length && "IntersectionObserver" in window) {
+    const vio = new IntersectionObserver((es) => es.forEach((x) => {
+      const v = x.target;
+      if (x.isIntersecting && !reduce) { v.preload = "auto"; v.play().then(() => v.parentNode.classList.add("playing")).catch(() => {}); }
+      else v.pause();
+    }), { threshold: 0.45 });
+    lives.forEach((v) => vio.observe(v));
   }
 })();
