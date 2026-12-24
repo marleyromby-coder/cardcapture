@@ -40,7 +40,7 @@ CardCapture checks the print the way an experienced collector looks at it: the d
 
 ## Private by design
 
-No ad networks, no analytics and no tracking. A collection lives on the device and, if the user chooses, in their own private iCloud. Nothing about the user reaches CardCapture's server unless they join the community, and a profile can be deleted at any time. Links to eBay are marked as partner links.
+No ad networks and no tracking. A collection lives on the device and, if the user chooses, in their own private iCloud. Nothing about the user reaches CardCapture's server unless they join the community, and a profile can be deleted at any time. Links to eBay are marked as partner links.
 
 ## Price and availability
 

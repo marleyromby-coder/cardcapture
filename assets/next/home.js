@@ -39,7 +39,7 @@
     const reads = [...el.querySelectorAll(".dread")], rows = [...el.querySelectorAll(".dlist li")];
     const brackets = el.querySelector(".dmarks .brackets"), sweep = el.querySelector(".dmarks .sweep");
     const totalEl = el.querySelector("[data-total]"), lock = el.querySelector(".dlock"), hint = el.querySelector(".hint"), head = document.querySelector(".top");
-    const h1 = el.querySelector(".dcopy h1"), kicker = el.querySelector(".dcopy .kicker"), list = el.querySelector(".dlist");
+    const h1 = el.querySelector(".dcopy h1"), list = el.querySelector(".dlist");
     const N = cfg.scan, M = cards.length, S0 = .04, S1 = .8, seg = (S1 - S0) / N, t0 = now();
     let shown = 0, ptr = [0, 0];
     totalEl.textContent = fmtTotal(0);
@@ -121,7 +121,7 @@
       if (Math.abs(target - shown) < .005) shown = target; else busy = true;
       totalEl.textContent = fmtTotal(shown);
       const gone = (1 - fin).toFixed(3);
-      h1.style.opacity = gone; kicker.style.opacity = gone; list.style.opacity = gone;
+      h1.style.opacity = gone; list.style.opacity = gone;
       const lv = reduce ? 1 : ease(ramp(p, .9, .98));
       lock.style.opacity = lv.toFixed(3); totalEl.parentNode.style.opacity = wide ? (1 - lv).toFixed(3) : ""; lock.style.transform = `translateY(${((1 - lv) * 24).toFixed(1)}px)`;
       lock.classList.toggle("on", lv > .6);
@@ -249,6 +249,11 @@
   };
 
   const topBar = document.getElementById("top");
+  /* ---------- the bar is written in ink where the page is in daylight ---------- */
+  const lit = [...document.querySelectorAll(".day, .light")];
+  const ink = () => topBar.classList.toggle("ink", lit.some((el) => { const r = el.getBoundingClientRect();
+    return r.top < 36 && r.bottom > 36 && (!el.matches(".day") || +el.querySelector(".wstick").style.getPropertyValue("--u") > .07); }));
+  addEventListener("scroll", () => requestAnimationFrame(ink), { passive: true }); ink();
   /* ---------- the menu: every page of the site, folded into a button on narrow screens ---------- */
   const menub = topBar.querySelector(".menub");
   const setMenu = (on) => { topBar.classList.toggle("open", on); menub.setAttribute("aria-expanded", on ? "true" : "false"); };
@@ -289,35 +294,6 @@
     });
     el.addEventListener("pointerleave", () => { el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg"); });
   });
-
-  /* ---------- AI-Grading: each measurement brings its part of the card up close ---------- */
-  const gbox = document.querySelector(".gbox");
-  if (gbox) {
-    const grows = [...gbox.querySelectorAll(".grow")];
-    let auto = !reduce, at = 0, timer = 0;
-    const pick = (i) => { at = i; gbox.dataset.k = grows[i].dataset.k; grows.forEach((r, k) => r.setAttribute("aria-pressed", k === i ? "true" : "false")); };
-    grows.forEach((r, i) => {
-      r.addEventListener("click", () => { auto = false; pick(i); });
-      r.addEventListener("pointerenter", (ev) => { if (ev.pointerType === "mouse") { auto = false; pick(i); } });
-    });
-    pick(0);
-    // one column: the card stays pinned above the list, and the row in view below it is the one shown on the card
-    const narrow = matchMedia("(max-width: 760px)"), stage = gbox.querySelector(".gstage");
-    let lastRow = -1;
-    addEventListener("scroll", () => {
-      if (!narrow.matches) return;
-      const r = gbox.getBoundingClientRect();
-      if (r.bottom < 0 || r.top > innerHeight) return;
-      const mid = (stage.getBoundingClientRect().bottom + innerHeight) / 2;
-      let best = 0, bd = 1e9;
-      grows.forEach((row, k) => { const b = row.getBoundingClientRect(), d = Math.abs(b.top + b.height / 2 - mid); if (d < bd) { bd = d; best = k; } });
-      if (best !== lastRow) { lastRow = best; auto = false; pick(best); }
-    }, { passive: true });
-    if ("IntersectionObserver" in window) new IntersectionObserver((es) => {
-      clearInterval(timer);
-      if (es[0].isIntersecting && auto) timer = setInterval(() => { if (auto) pick((at + 1) % grows.length); else clearInterval(timer); }, 3400);
-    }, { threshold: .4 }).observe(gbox);
-  }
 
   /* ---------- any sleeve opens larger: the picture grows out of its pocket ---------- */
   let lbox = null;
@@ -369,16 +345,11 @@
     const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { rootMargin: "0px 0px -12% 0px" });
     document.querySelectorAll("h2.mask").forEach((h) => {
       h.querySelectorAll(".w > span").forEach((w, i) => w.style.transitionDelay = (i * 55) + "ms");
-      if (!h.closest(".tfeed")) io.observe(h);
+      io.observe(h);
     });
-    const els = document.querySelectorAll(".work .sec > :not(h2), .features .sec > :not(h2), .binder, .games, .grade .sec > :not(h2), .gbox, .pricing .sec > :not(h2), .plans");
+    const els = document.querySelectorAll(".work .sec > :not(h2), .features .sec > :not(h2), .binder, .games, .pricing .sec > :not(h2), .plans");
     els.forEach((el, i) => { el.classList.add("rv"); io.observe(el); });
   }
-  // the turn's headline in the feed panel rises when the circle has opened
-  const tfeedH = document.querySelector(".tfeed h2.mask");
-  if (tfeedH) new MutationObserver(() => tfeedH.classList.toggle("in", document.getElementById("turn").classList.contains("t-done") || !document.getElementById("turn").classList.contains("t-gl")))
-    .observe(document.getElementById("turn"), { attributes: true, attributeFilter: ["class"] });
-
   /* ---------- the app itself, live, in the pockets that have a recording: playing only while on screen ---------- */
   const lives = [...document.querySelectorAll("video.live")];
   if (lives.length && "IntersectionObserver" in window) {

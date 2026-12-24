@@ -40,7 +40,7 @@ CardCapture tjekker trykket, som en erfaren samler ser på det: rasterprikkerne,
 
 ## Privat fra starten
 
-Ingen annoncenetværk, ingen analytics og ingen tracking. Samlingen ligger på enheden og, hvis brugeren vil, i brugerens eget private iCloud. Intet om brugeren når CardCaptures server, medmindre man melder sig ind i fællesskabet, og en profil kan slettes når som helst. Links til eBay er mærket som partnerlinks.
+Ingen annoncenetværk og ingen tracking. Samlingen ligger på enheden og, hvis brugeren vil, i brugerens eget private iCloud. Intet om brugeren når CardCaptures server, medmindre man melder sig ind i fællesskabet, og en profil kan slettes når som helst. Links til eBay er mærket som partnerlinks.
 
 ## Pris og tilgængelighed
 
