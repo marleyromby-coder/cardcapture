@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Privacy Policy — CardCapture</title>
-<meta name="description" content="CardCapture privacy policy: no analytics, no tracking, no ads. Nothing about you is kept on a server unless you join the optional community." />
+<meta name="description" content="CardCapture privacy policy: no tracking and no ad networks. What stays on your phone, what is counted, and what the optional community keeps." />
 <meta name="theme-color" content="#0b0d10" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230b0d10'/><circle cx='14' cy='14' r='7' fill='none' stroke='%232ebfb3' stroke-width='2'/><path d='M19 19 L26 26' stroke='%232ebfb3' stroke-width='2.5' stroke-linecap='round'/></svg>" />
 <style>
@@ -56,24 +56,27 @@
     <span>CardCapture</span>
   </a>
 
-  <p class="kicker">Privacy Policy · Last updated 7 December 2026</p>
+  <p class="kicker">Privacy Policy · Last updated 24 December 2026</p>
   <h1>What CardCapture knows about you.</h1>
-  <p class="lead">Very little, and you decide the rest. The app itself keeps no record of you: no
-  analytics, no tracking, no advertising identifier, and no third-party SDK that phones home.
+  <p class="lead">Very little, and you decide the rest. There is no tracking and no advertising
+  identifier. One outside service, RevenueCat, counts purchases for us under a random number that
+  does not say who you are; it is described <a href="#revenuecat">below</a>.
   Prices come through a small relay that names a card, never you, and writes no log. From
   version 1.4 there is a community you can join if you want to. If you do, the community's
-  server holds the profile you make and what you post there, and nothing else about you. This
+  server holds the profile you make and what you post there. This
   page explains exactly what the app stores, what it sends, and where it goes.</p>
 
   <div class="card">
     <strong>The short version</strong>
     <ul>
-      <li><strong>Nothing about you is kept by us unless you join the community.</strong> Price lookups name a card, never you, and the relay writes no log.</li>
+      <li><strong>We do not know who you are unless you join the community.</strong> Price lookups name a card, never you, and the relay writes no log.</li>
       <li><strong>The community is optional.</strong> From version 1.4, joining makes a profile on CardCapture's own server: a username, a name and a picture you choose, what you post, and how your collection has moved in percent. You can read everything it holds and delete all of it, in the app.</li>
       <li><strong>Scanning happens on your device</strong> — the camera, the text recognition, the artwork matching, the print and condition analysis. No photo is uploaded for recognition.</li>
       <li><strong>Signing in is offered, not required.</strong> If you do, the account is stored on your device — no CardCapture server holds it. Every feature works either way, and a subscription follows your Apple Account rather than any account of ours.</li>
       <li><strong>With an account, your collection is backed up to your own private iCloud,</strong> which we cannot read. Without one, it stays on your device unless you turn iCloud on.</li>
       <li><strong>Price lookups name a card, never you.</strong></li>
+      <li><strong>Purchases are counted by RevenueCat,</strong> under a random number the app makes, with no name, email or advertising identifier. Up to version 1.7, TelemetryDeck also counted, anonymised, how often the app was opened.</li>
+      <li><strong>Push notifications and sharing what a card sold for are off</strong> until you turn them on.</li>
     </ul>
   </div>
 
@@ -81,10 +84,10 @@
   <p>Your collection and the photos kept with your cards, your scan history, your recorded
   price history, your saved price alerts and your purchase entitlements are all stored in the
   app's own container on your device.
-  Scanning a card, a stack or a binder page is free and is not counted.</p>
+  How many cards you scan is not counted by us.</p>
   <p>Two things also go into the iOS keychain: how many of the free condition gradings have been
-  used, so deleting and reinstalling the app does not silently hand out new ones, and any
-  marketplace API keys you choose to enter. Keychain items are readable only by this app on this
+  used, so deleting and reinstalling the app does not silently hand out new ones, and the sign-in
+  details described below, if you sign in. Keychain items are readable only by this app on this
   device.</p>
   <h3>The free gradings and Apple's DeviceCheck</h3>
   <p>From version 1.2, the count of free gradings used is also agreed with CardCapture's price
@@ -145,35 +148,46 @@
   Settings &rsaquo; Account &rsaquo; Backups. These copies never leave the device.</p>
 
   <h2>What leaves your device, and to whom</h2>
-  <p>Every request below identifies a <em>card</em>. None carries an account, a device
-  identifier, or anything about you. These providers see an ordinary web request and its IP
-  address, and their own logging applies.</p>
+  <p>Almost every request below names a <em>card</em>, a product or a set, and carries no account, no
+  device identifier and nothing about you. The exceptions say so in their own row: RevenueCat's
+  random number, and the scrambled address kept with a barcode you teach the app. Each provider
+  sees an ordinary web request and its IP address, and its own logging applies.</p>
 
   <table>
     <tr><th>When</th><th>Where it goes</th></tr>
     <tr>
       <td>You download a card database</td>
       <td>Scryfall (Magic), YGOPRODeck (Yu-Gi-Oh), OnePieceJSON on GitHub (One Piece), digimoncard.io
-      (Digimon), gcg-api on GitHub (Gundam), the ApiTCG data repositories on GitHub (Dragon Ball, Union Arena, and One Piece or
-      Digimon when their first source cannot be reached), LorcanaJSON (Lorcana), the-fab-cube on GitHub (Flesh and Blood),
-      and TCGdex (Japanese Pokémon). Pokémon in English ships inside the app and downloads nothing. A downloaded
+      (Digimon), gcg-api on GitHub (Gundam), the ApiTCG data repositories on GitHub (One Piece, Digimon, Dragon Ball or Union Arena when their first source cannot be reached), Bandai's own card lists (Dragon Ball and Union Arena),
+      LorcanaJSON (Lorcana) and TCGdex (Japanese Pokémon). Pokémon in English ships inside the app; sets released after
+      your version come from the Pokémon TCG API. A downloaded
       database is fetched again about once a week, on Wi-Fi, so new sets arrive.</td>
     </tr>
     <tr>
       <td>You price a card</td>
       <td>The Pokémon TCG API, TCGdex (Japanese Pokémon, and from version 1.1 Cardmarket prices for English
       Pokémon), Scryfall or YGOPRODeck, depending on the game.
-      <p>From version 1.1, graded prices, and prices for One Piece, Lorcana, Digimon, Dragon Ball, Union
-      Arena and Flesh and Blood, come through <strong>CardCapture's price relay</strong>: a Cloudflare
-      Worker that asks JustTCG with CardCapture's own key. It is sent the card's game and its name or
-      printed code, and for a graded price the grader and the grade — nothing else. Like any server on
-      the internet it sees the IP address a request comes from; it uses it for at most a minute, to stop
-      any one address flooding it, and never stores or logs it. Answers are kept by card for up to a
-      week, so the next lookup of the same card is answered without asking JustTCG again; they say
-      nothing about who asked. Cloudflare runs the relay and handles the connection as it does for any
-      website.</p>
-      <p>If you have supplied your own eBay or JustTCG keys, that provider too — using your
-      keys, for that one lookup, straight from your device.</p></td>
+      <p>Most other prices, a card's price history, prices by grade and prices of sealed
+      products come through <strong>CardCapture's price relay</strong>, a server run for CardCapture
+      by Cloudflare. It is sent the card's game with its name, printed code, set or product number,
+      and for a price by grade the grader and the grade, and nothing else. The relay answers from
+      prices it has fetched itself: TCGplayer's market prices, through the public daily files of
+      TCGCSV; Cardmarket's public price guide; and, for Magic, Mana Pool's prices, with Mana Pool's
+      permission. Your question is not passed on to any of them. Until 20 December 2026 the relay
+      asked JustTCG instead; it no longer does.</p>
+      <p>Like any server on the internet the relay sees the IP address a request comes from. It counts
+      requests for a minute, to stop any one address flooding it, and for the day, to keep one
+      address from copying the whole price list. The day's count is kept under a scrambled code made
+      from the address, which cannot be turned back into it, is different every day, and is deleted
+      once the day is over. The address itself is never stored or logged, and what was asked is not
+      kept with the count. Cloudflare handles the connection as it does for any website.</p></td>
+    </tr>
+    <tr>
+      <td>The app shows a card's picture, or a price in your currency</td>
+      <td>Pictures of cards, sets and sealed products load from the sites that publish them: the
+      Pokémon TCG API, Scrydex, TCGdex, Scryfall, YGOPRODeck, TCGplayer, mtgpics, Wizards of the Coast,
+      Ravensburger and Bandai. Exchange rates come from open.er-api.com. Each sees the
+      IP address that asks, like any image on the web, and which picture; nothing about you is sent.</td>
     </tr>
     <tr>
       <td>You check a slab's certificate, or its sold prices</td>
@@ -183,22 +197,22 @@
     </tr>
     <tr>
       <td>You tap Find it for sale</td>
-      <td>The store you picked — eBay or Cardmarket — opens in its own app or
+      <td>The store you picked — eBay, Cardmarket or, from version 1.8, TCGplayer — opens in its own app or
       your browser, with the card's name, set and number in the address. Nothing about you is
       sent, and nothing is sent at all until you tap. What you do on the store's site is between
       you and the store, under its own privacy policy.</td>
     </tr>
     <tr>
       <td>You open Market</td>
-      <td>From version 1.2, CardCapture's price relay asks JustTCG for the most valuable cards of a fixed
-      list of popular sets and their last 30 days of sales. The request names a set, never you or your
-      cards, and is the same for everyone who opens Market; the answer is kept on your device for six
-      hours, and the relay keeps it by set and writes no log, as above.</td>
+      <td>The app asks CardCapture's price relay for the most valuable cards of a fixed list of popular
+      sets and how their prices have moved. The request names a set, never you or your cards, and is
+      the same for everyone who opens Market; the answer is kept on your device for six hours. The
+      relay answers from its own prices, as above.</td>
     </tr>
     <tr>
       <td>You open Shop</td>
-      <td>From version 1.2, CardCapture's price relay asks JustTCG for the newest sets of the game you
-      pick and what their sealed products and most traded cards sell for, and asks eBay for the
+      <td>The app asks CardCapture's price relay for the newest sets of the game you pick and what their
+      sealed products and most traded cards cost, and the relay asks eBay for the
       cheapest Buy It Now listings of those products and cards that ship to the country set on your
       phone. The requests name products, cards and a country, never you; the relay keeps the answers
       for up to six hours and writes no log, as above. Listing photos load from eBay's image servers,
@@ -227,6 +241,17 @@
       under eBay's own privacy policy.</td>
     </tr>
     <tr>
+      <td>You open a link to TCGplayer</td>
+      <td>From version 1.8, links to TCGplayer carry CardCapture's affiliate code and go through Impact
+      (impact.com), which runs TCGplayer's affiliate programme, so TCGplayer may pay CardCapture a
+      commission on what is bought after the tap; the app marks these links as an ad. The link
+      names only the card or product, never you: no customer ID or sub-ID is added. Like any
+      website, Impact and TCGplayer see the IP address and the kind of device that opens the link,
+      and may use their own cookies and identifiers, under their own privacy policies. Impact's
+      reports tell CardCapture what was bought after such taps, and CardCapture neither asks for nor
+      keeps anything about who bought it. Nothing is sent to either until you tap.</td>
+    </tr>
+    <tr>
       <td>A price alert checks in</td>
       <td>The same price providers, and the price relay for the cards it prices, from your device, in
       the background. No server is told which cards you watch: the watching happens on your phone, and
@@ -234,26 +259,59 @@
     </tr>
     <tr>
       <td>You buy a subscription or gradings</td>
-      <td>Apple, through StoreKit. CardCapture is told only whether a purchase is active. It
-      never sees your payment details.</td>
+      <td>Apple, through StoreKit. CardCapture is told which of its products you bought and whether
+      the purchase is active, and passes the purchase on to RevenueCat (see
+      <a href="#revenuecat">below</a>). It never sees your payment details.</td>
+    </tr>
+    <tr>
+      <td>The app starts</td>
+      <td>RevenueCat is told that a copy of the app was opened, under a random number (see
+      <a href="#revenuecat">below</a>).</td>
+    </tr>
+    <tr>
+      <td>You mark a card as sold, with sharing switched on</td>
+      <td>From version 1.8, CardCapture's price relay gets the card, its condition or grade, the
+      price of one copy and the day, so collectors can later see what cards really sell for. Nothing
+      about who sold it is sent, or kept with the sale. The switch is off until you turn it on.</td>
+    </tr>
+    <tr>
+      <td>You scan a sealed product's barcode</td>
+      <td>From version 1.8, a barcode the app does not have in its own list is sent to the price relay.
+      If the relay does not know it either, it asks eBay which listings carry that number, so the app
+      can suggest the product. eBay gets the number from our server, not from your phone, and nothing
+      about you.</td>
+    </tr>
+    <tr>
+      <td>You tell the app which product a barcode belongs to</td>
+      <td>From version 1.8, the price relay gets the barcode and the product. It keeps a scrambled
+      form of the address the answer came from, so that one person counts once, and nothing else
+      about you.</td>
     </tr>
   </table>
 
-  <h2 id="waitlist">The launch waitlist (this website only)</h2>
-  <p>Before the app is on the App Store, the website offers to send you one message when it is.
-  The app itself has no waitlist and sends nothing to it.</p>
-  <p><strong>What is kept:</strong> the email address you type, the language of the page you typed
-  it on (English or Danish), and the day you joined. Not your IP address, your browser, or anything
-  else about you. <strong>Why:</strong> to send one email on the day CardCapture is released —
-  nothing else, and not to anyone else. <strong>Where:</strong> in a store run by Cloudflare, the
-  company that also runs CardCapture's price relay, under CardCapture's own account. Like any
-  server on the internet it sees the address your request comes from; it uses it for at most a
-  minute, to stop one address from flooding the list, and does not store or log it. The page asks
-  for nothing else, sets no cookies and has no analytics.</p>
-  <p><strong>How long:</strong> until that one message has been sent, and then the list is deleted.
-  <strong>Your choices:</strong> ask on the <a href="../support/">support page</a> and your address
-  is deleted; you will get no message. The legal basis is your consent, given by submitting the
-  form, which you can withdraw at any time the same way.</p>
+  <h2 id="revenuecat">RevenueCat: how purchases are counted</h2>
+  <p>Since version 1.5.1 the app includes software from RevenueCat, Inc., a company in the USA, so
+  that we can see how many subscriptions and gradings are sold and renewed. It does not decide what
+  you can use in the app: that comes from Apple.</p>
+  <p><strong>What it gets:</strong> your purchases in CardCapture (which product, when, renewals,
+  trials and refunds, from Apple's own receipt), a random number the app makes for your copy, when
+  the app was last opened, the kind of device and its iOS version, and your country or region. Like
+  any server, it sees the address your request comes from. <strong>What it does not get:</strong>
+  your name, your email address, an advertising identifier, your cards, your photos or your
+  community profile.</p>
+  <p>It is used for our own sales figures and for checking purchases, never for advertising and
+  never to follow you in other apps. RevenueCat handles it on our behalf and stores it in the USA;
+  see <a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>. The legal basis
+  is our legitimate interest in knowing what the app sells. You can object to it, or ask us to
+  delete it, at <a href="mailto:support@cardcaptureapp.site">support@cardcaptureapp.site</a>.</p>
+  <p>From version 1.5.1 to 1.7 the app also included TelemetryDeck, which counted, anonymised, how
+  often the app was opened. It is removed in version 1.8. This page did not mention either of them
+  before 24 December 2026, and it should have.</p>
+
+  <h2 id="waitlist">The launch waitlist (closed)</h2>
+  <p>Before the app was on the App Store, this website offered to send one message when it was. That
+  message was sent on 10 November 2026, and the list of email addresses was then deleted. The
+  website no longer asks for an address. It sets no cookies and has no analytics.</p>
 
   <h2 id="community">The community — optional, and the one place we keep something</h2>
   <p>From version 1.4 the app has a community: collectors following each other and posting about
@@ -400,7 +458,14 @@
 
   <h2>Notifications</h2>
   <p>Price alerts are <strong>local</strong> notifications, created on your device by your
-  device. CardCapture does not use push notifications and has no ability to send you one.</p>
+  device.</p>
+  <p><strong>Push notifications</strong> are sent only if you allow them. In the community they tell
+  you about new followers, likes and comments. From version 1.8 you can also choose news or offers
+  about CardCapture, with or without a profile. For that, CardCapture's server keeps the address
+  Apple gives your phone for notifications, what you asked for, and for news and offers also your
+  language and app version. The community's is tied to your profile and is deleted when you sign out,
+  when you delete your profile, or after 60 days without the app. Switching a kind off removes it.
+  The notification itself is delivered by Apple.</p>
 
   <h2>Widgets</h2>
   <p>The CardCapture widgets on your Home Screen, Lock Screen and in Control Center either open
@@ -409,7 +474,7 @@
   widgets can read; nothing is sent anywhere for them.</p>
 
   <h2>Children</h2>
-  <p>The app itself is for collectors of any age and keeps nothing about anyone. The community
+  <p>The app itself is for collectors of any age. The community
   is for people aged 13 and over: the app asks the month and year of birth before anyone can
   join, keeps the answer on the phone, and does not let anyone younger make a profile. If you
   believe someone under 13 has a profile, report it in the app or write to
@@ -422,7 +487,10 @@
   (the one you choose), user content (your posts, what your profile shows and, if you trade, your trade lists and
   proposals), photos (a profile
   photo, if you upload one), and purchase history (that you have Pro, for the check beside your
-  name). All five are used only to make the community work, and none is used to track you.
+  name). From version 1.8 it also lists a device ID: the address Apple gives your phone for push
+  notifications, if you allow them. All of these are used to make the app work. Purchase history is
+  also listed for analytics: the anonymous count RevenueCat makes, for everyone who uses the app.
+  Nothing is used to track you.
   Everything else the app handles stays on your device or names a card rather than you, which by
   Apple's definition is not collected. Speech sent to Apple's speech recognition service is
   handled by Apple, not by CardCapture, and Apple's rules do not count it as collected by the
@@ -441,7 +509,7 @@
   support link on the CardCapture App Store listing. Both reach the developer directly.</p>
 
   <footer>
-    © 2026 CardCapture · No analytics · No tracking · No ads<br>
+    © 2026 CardCapture · No tracking · No ad networks<br>
     Terms of use: <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple's Standard EULA</a> ·
     <a href="../community/">Community terms</a>
   </footer>
