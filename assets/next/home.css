@@ -189,7 +189,7 @@ ul, ol { padding: 0; list-style: none; }
 .rail li.done i { background: var(--teal); border-color: var(--teal); }
 .rail li.on { color: var(--paper); }
 .sheetwrap { position: sticky; top: 96px; z-index: 2; }
-.sheet { position: relative; margin: 0; width: min(100%, calc((100vh - 130px) * .5583)); aspect-ratio: 1206 / 2160; perspective: 1700px; border-radius: 30px; }
+.sheet { position: relative; margin: 0; width: min(100%, calc((100vh - 130px) * .5025)); aspect-ratio: 1206 / 2400; perspective: 1700px; border-radius: 30px; }
 /* While the figures are read the sheet is a window: the screen inside moves in on each figure (Marley 12-06: closer). */
 .sheet.clip { overflow: hidden; box-shadow: 0 40px 120px -30px rgba(0, 0, 0, .9), 0 0 0 1px var(--line); }
 .stack { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: 50% 46%; will-change: transform; }
@@ -457,7 +457,7 @@ details p { color: var(--mute); padding: 0 0 26px; max-width: 46em; }
   .top { height: 56px; }
   .ledger { grid-template-columns: 1fr; }
   .sheetwrap { top: 56px; padding: 10px 0 30px; background: linear-gradient(var(--night) 88%, rgba(7, 9, 10, 0)); display: grid; justify-items: center; }
-  .sheet { width: min(58vw, calc(46svh * .5583)); perspective: 1100px; }
+  .sheet { width: min(58vw, calc(48svh * .5025)); perspective: 1100px; }
   .sheet, .base { border-radius: 18px; }
   .layer { border-radius: 6px; }
   .lens span { font-size: 11px; }
@@ -764,3 +764,84 @@ h2.mask.in .w > span, .nojs h2.mask .w > span { transform: none; }
 /* on the light page the Pro card is the dark one */
 .light .plan.pro { --paper: #eef1ee; --night: #07090a; --mute: rgb(238 241 238 / .74); --faint: rgb(238 241 238 / .6); --teal: #45d6c4; --pink: #ff8dbf; color: #eef1ee; background: #101416; box-shadow: 0 40px 60px -30px rgb(16 24 27 / .5); }
 .light .plan.pro .pp { border-color: rgb(238 241 238 / .18); } .light .plan.pro :is(.pp span, .trial) { color: rgb(238 241 238 / .74); } .light .plan.pro .pp em { color: #ff9cc8; } .light .plan.pro li .ic { stroke: #45d6c4; }
+
+/* ---------- the opening: the hunt (assets/gl/hunt.js). A pile in the dark, and the visitor holds the light ---------- */
+.hunt { position: relative; }
+.hunt .stick { position: relative; min-height: 100svh; overflow: hidden; background: var(--night); }
+.hunt.h-gl { height: 340vh; }
+.hunt.h-gl .stick { position: sticky; top: 0; height: 100vh; height: 100svh; touch-action: pan-y; cursor: none; }
+.hunt.h-gl .stick a { cursor: pointer; }
+.h-gl .stick::after { content: ""; position: absolute; inset: auto 0 0; height: 22svh; background: linear-gradient(transparent, var(--night)); pointer-events: none; z-index: 0; }
+.h-gl :is(.hframe, .hchips, .hread, .hcopy, .hsay, .hsub, .hcount, .hget, .hfine) { z-index: 1; }
+.hgl { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .8s; }
+.h-ready .hgl { opacity: 1; }
+.hframe { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.hframe path { fill: none; stroke: var(--teal); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.hframe line { stroke: var(--teal); stroke-width: 2.5; stroke-linecap: round; opacity: 0; }
+.hchips { position: absolute; inset: 0; pointer-events: none; }
+.hchip { position: absolute; left: 0; top: 0; font: 600 13px/1 var(--mono); color: var(--night); background: var(--paper); padding: 6px 8px 5px; border-radius: 8px; white-space: nowrap; opacity: 0; font-variant-numeric: tabular-nums; }
+.hread { position: absolute; left: 0; top: 0; display: grid; gap: 4px; width: max-content; max-width: 260px; opacity: 0; pointer-events: none; text-shadow: 0 0 18px rgba(4, 7, 7, .95), 0 0 5px rgba(4, 7, 7, .8); }
+.hread.left { text-align: right; justify-items: end; }
+.hread .found { font: 600 13px/1 var(--mono); color: var(--teal); margin-bottom: 6px; }
+.hread .nm { font-size: clamp(22px, 2.1vw, 31px); line-height: 1.06; }
+.hread .pr, .hread .cond { font: 13px/1.4 var(--mono); color: #b9c2be; }
+.hread .usd { font-size: clamp(42px, 4.2vw, 66px); line-height: 1; margin: 12px 0 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hread.big .usd { font-size: clamp(40px, 5.2vw, 96px); }
+.hcopy { position: absolute; left: var(--g); top: 64px; bottom: 0; width: min(31vw, 620px); display: grid; align-content: center; pointer-events: none; }
+.hcopy a { pointer-events: auto; }
+.hsay, .hsub { display: grid; }
+.hsay > *, .hsub > * { grid-area: 1 / 1; transition: opacity .45s, transform .7s var(--ease); }
+.hl { font-size: clamp(42px, 5vw, 84px); line-height: .98; margin: 0; text-wrap: balance; }
+.hl b { font-weight: inherit; white-space: nowrap; } .hl.got b, .hl.all b { display: block; }
+.hsub { margin-top: 24px; }
+.hsub p { font-size: clamp(16px, 1.25vw, 19px); line-height: 1.45; color: #b9c2be; max-width: 25em; text-wrap: pretty; }
+.hsub .touch { display: none; }
+.hcopy .got, .hcopy .all { opacity: 0; transform: translateY(.35em); }
+.h-found:not(.h-tidy) .ask, .h-tidy .ask, .h-tidy .got { opacity: 0; transform: translateY(-.35em); }
+.h-found:not(.h-tidy) .got, .h-tidy .all { opacity: 1; transform: none; }
+.hcount { display: none; transition: opacity .4s; } .hunt.h-lit .hcount { opacity: 0; }
+.h-gl .hcount { display: flex; gap: 18px; align-items: baseline; margin-top: 26px; font: 500 14px/1 var(--mono); color: var(--mute); font-variant-numeric: tabular-nums; }
+.hcount b { color: var(--paper); font-weight: 600; }
+.hget { margin-top: 30px; }
+.hget .small { font-size: 14px; line-height: 1.45; color: var(--mute); margin-top: 14px; max-width: 22em; }
+.hfine { position: absolute; left: var(--g); bottom: 22px; max-width: min(31vw, 460px); font-size: 12px; line-height: 1.45; color: var(--mute); opacity: 0; transition: opacity .5s; pointer-events: none; }
+.h-tidy .hfine { opacity: 1; }
+.h-gl .hflat { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* no 3D: the same twelve cards, standing in order */
+.hunt:not(.h-gl) .stick { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 32px 48px; align-items: center; padding: 96px var(--g) 48px; }
+.hunt:not(.h-gl) .hcopy { position: static; width: auto; }
+.hunt:not(.h-gl) :is(.hgl, .hframe, .hchips, .hread, .hcopy .got, .hcopy .all, .hsub) { display: none; }
+.hunt:not(.h-gl) .hfine { position: static; opacity: 1; grid-column: 1 / -1; grid-row: 2; justify-self: end; }
+.hflat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 22px 14px; }
+.hflat li { display: grid; gap: 2px; font-size: 13px; line-height: 1.3; }
+.hflat img { width: 100%; height: auto; border-radius: 4.6% / 3.3%; margin-bottom: 8px; }
+.hflat b { font-weight: 600; } .hflat span { color: var(--mute); } .hflat em { font-style: normal; font-weight: 600; font-size: 15px; }
+@media (hover: none) { .hsub .mouse { display: none; } .hsub .touch { display: inline; } }
+@media (max-aspect-ratio: 1/1) {
+  .h-gl .hcopy { display: contents; }
+  .h-gl .hsay { position: absolute; left: var(--g); right: var(--g); top: 78px; }
+  .hl { font-size: clamp(36px, 10.4vw, 72px); }
+  .h-gl .hsub { position: absolute; left: var(--g); right: var(--g); top: calc(78px + 2.06 * clamp(36px, 10.4vw, 72px)); margin-top: 10px; }
+  .h-gl .hcount { position: absolute; left: var(--g); right: var(--g); bottom: calc(86px + env(safe-area-inset-bottom)); margin: 0; justify-content: space-between; }
+  .h-gl .hget { position: absolute; left: var(--g); right: var(--g); bottom: calc(20px + env(safe-area-inset-bottom)); margin: 0; }
+  .h-gl .hget .store { width: 100%; justify-content: center; } .h-gl .hget .small { display: none; }
+  .h-gl .hread { left: 0; right: 0; top: auto; bottom: calc(118px + env(safe-area-inset-bottom)); width: auto; max-width: none; justify-items: center; text-align: center; gap: 1px; padding: 46px var(--g) 8px; background: linear-gradient(transparent, rgba(7, 9, 10, .86) 34%); text-shadow: none; }
+  .h-gl .hread .found { margin-bottom: 3px; } .h-gl .hread .usd { font-size: 46px; margin: 5px 0 3px; } .h-gl .hread.big .usd { font-size: 60px; }
+  .hchip { font-size: 12px; padding: 5px 6px 4px; }
+  .h-gl .hfine { left: var(--g); right: var(--g); bottom: calc(84px + env(safe-area-inset-bottom)); max-width: none; font-size: 11px; }
+  .hunt:not(.h-gl) .stick { grid-template-columns: 1fr; } .hflat { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-aspect-ratio: 1/1) and (max-height: 700px) {
+  .h-gl :is(.hsub, .hfine) { display: none; }
+  .h-gl .hread { padding-top: 30px; } .h-gl .hread .usd, .h-gl .hread.big .usd { font-size: 40px; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 540px) {   /* a phone on its side */
+  .hl { font-size: 30px; line-height: 1.02; }
+  .hsub { margin-top: 10px; } .hsub p { font-size: 14px; }
+  .h-gl .hcount { margin-top: 12px; } .hget { margin-top: 14px; }
+  .h-gl :is(.hfine, .hget .small) { display: none; }
+  .hread .usd, .hread.big .usd { font-size: 34px; margin: 6px 0 2px; } .hread .nm { font-size: 20px; }
+}
+
+/* what is new in 1.8, until it is on the App Store (release.py) */
+.work .intro .coming { display: table; margin-top: 16px; padding: 5px 11px 6px; border-radius: 8px; background: rgba(69, 214, 196, .12); color: var(--teal); font: 600 13px/1.2 var(--mono); }

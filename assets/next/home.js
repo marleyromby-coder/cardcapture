@@ -132,7 +132,8 @@
     };
     return { el, paint, start: () => {}, resize: () => {} };
   })();
-  const opening = deck;
+  // The other opening, the hunt (assets/gl/hunt.js), runs itself; this only tells the header where it ends.
+  const opening = deck || { el: document.getElementById("hunt"), paint: () => false, start: () => {}, resize: () => {} };
 
   /* ---------- the ledger, and the result taken apart ---------- */
   const work = document.getElementById("work");
@@ -270,7 +271,7 @@
     const heroBusy = opening.paint(hpS);
     paintLedger();
     paintWall();
-    topBar.classList.toggle("solid", opening.el.getBoundingClientRect().bottom < 80);
+    topBar.classList.toggle("solid", opening.el.getBoundingClientRect().bottom < (deck ? 80 : innerHeight - 8));
     if (hpS !== hp || heroBusy) queue();
   }
   function queue() { if (!queued) { queued = true; requestAnimationFrame(tick); } }
