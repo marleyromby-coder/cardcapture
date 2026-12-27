@@ -71,3 +71,9 @@ body.guide :focus-visible { outline: 2px solid var(--tealx); outline-offset: 3px
 /* footer */
 .guide .foot { background: var(--night); border-top: 1px solid var(--line); color: var(--faint); }
 .guide .foot nav { color: var(--mute); font-size: 14px; }
+
+/* The press kit: its two marks stood on white sheets with light text on them; five pictures fill one row. */
+.marks figure { background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1); }
+.marks figcaption, .marks figcaption strong { color: #F2F5F4; }
+@media (min-width: 720px) { .press-shots { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (max-width: 719px) { .press-shots { grid-template-columns: repeat(6, minmax(0, 1fr)); } .press-shots li { grid-column: span 2; } .press-shots li:nth-child(-n+2) { grid-column: span 3; } }

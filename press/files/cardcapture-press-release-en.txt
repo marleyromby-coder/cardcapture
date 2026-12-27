@@ -2,9 +2,9 @@
 
 **Scan it. Price it. Check it. And when a photo can't tell, it says so.**
 
-**Denmark, 3 December 2026.** CardCapture is a trading card scanner for iPhone and iPad, made by Marley Romby Sangill, an independent developer in Denmark. Point the camera at a card, a stack or a whole binder page, and CardCapture names the exact printing and prices it as a range from market sources, with each source and its age shown. Scanning single cards and stacks is free, with no limit.
+**Denmark, 27 December 2026.** CardCapture is a trading card scanner for iPhone and iPad, made by Marley Romby Sangill, an independent developer in Denmark. Point the camera at a card, a stack or a whole binder page, and CardCapture names the exact printing and prices it as a range from market sources, with each source and its age shown. Scanning single cards and stacks is free, with no limit.
 
-Version 1.6, out now, puts a collection's value first on a new Home, brings back a Shop tab and lets members of the app's optional community propose card trades to each other.
+Version 1.8, out now, adds sealed products to the scanner and the portfolio, a weekly personal guide to the collector's own cards, and the collector's year as an animated story.
 
 CardCapture works with nine games, with Pokémon in English and Japanese: Pokémon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Dragon Ball Super (Fusion World), Union Arena and the Gundam Card Game. Market prices cover all of them except the Gundam Card Game, where no source is reliable yet; there the app says so rather than show a made-up number. The app is available in 11 languages.
 
@@ -20,12 +20,14 @@ Before a card goes to a grading company, CardCapture can estimate its grade from
 
 CardCapture checks the print the way an experienced collector looks at it: the dot pattern, the ink, the type, how the foil moves when the card is tilted, and whether the printed details match that printing. The result is a probability with the evidence behind it, never a stamp. A photo can't prove that a card is genuine, and the app never claims it can.
 
-## New in 1.6
+## New in 1.8
 
-- Home puts the portfolio first, with the currency beside the value and each holding's return. Insights shows where the value sits, and Pro adds how each binder, game and set has done.
-- Shop is a tab again: "For sale" shows market prices that are falling, and "Your wishes" lists eBay listings at or under the user's own price (asking prices).
-- The community has its own space with Feed, Discover, Trades and Profile, so members can propose card trades to each other.
-- Pro adds a weekly report, a valuation PDF and graded cards in the total, and a card can be listed on eBay right after AI-Grading.
+- **Sealed products:** point the camera at the barcode of a booster pack, booster box, Elite Trainer Box or bundle, see its price and follow it. If the barcode isn't enough, the app shows the closest products and the collector picks. Cards and sealed products each have their own chart on Home.
+- **Your personal guide (Pro):** once a week it reads the price history of the collector's own cards, sets and sealed products and shows what stands out, with the year's chart and a risk level. It is data, not financial advice.
+- **The US and Europe side by side:** the price chart draws one line for each market, up to a year back where the figures exist.
+- **Raw, Graders and Grading:** three tabs after a scan show the ungraded price, what each grade sells for, and whether sending the card in is likely to pay after the grader's fee. An estimate.
+- **Your year in cards:** the find of the year, the top five and the collector type, told as an animated story to share.
+- Magic cards also show Mana Pool's prices, with Mana Pool's permission, and there are twelve medals to earn by using the app.
 
 ## Built for real collections
 
@@ -40,7 +42,7 @@ CardCapture checks the print the way an experienced collector looks at it: the d
 
 ## Private by design
 
-No ad networks and no tracking. A collection lives on the device and, if the user chooses, in their own private iCloud. Nothing about the user reaches CardCapture's server unless they join the community, and a profile can be deleted at any time. Links to eBay are marked as partner links.
+No ad networks and no tracking. A collection lives on the device and, if the user chooses, in their own private iCloud. CardCapture's servers don't know who the user is unless they join the community, and a profile can be deleted at any time. Links to eBay and TCGplayer are affiliate links, marked "Ad".
 
 ## Price and availability
 

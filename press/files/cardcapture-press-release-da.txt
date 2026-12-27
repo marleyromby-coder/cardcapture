@@ -2,9 +2,9 @@
 
 **Scan det. Prissæt det. Tjek det. Og når et billede ikke kan afgøre det, siger den det.**
 
-**Danmark, 3. december 2026.** CardCapture er en scanner til samlekort på iPhone og iPad, udviklet af Marley Romby Sangill, en uafhængig udvikler i Danmark. Man peger kameraet på et kort, en bunke eller en hel mappeside, og CardCapture finder det præcise tryk og prissætter det som et spænd ud fra markedskilder, hvor hver kilde og dens alder vises. Det er gratis at scanne enkelte kort og bunker, uden grænse.
+**Danmark, 27. december 2026.** CardCapture er en scanner til samlekort på iPhone og iPad, udviklet af Marley Romby Sangill, en uafhængig udvikler i Danmark. Man peger kameraet på et kort, en bunke eller en hel mappeside, og CardCapture finder det præcise tryk og prissætter det som et spænd ud fra markedskilder, hvor hver kilde og dens alder vises. Det er gratis at scanne enkelte kort og bunker, uden grænse.
 
-Version 1.6, som er ude nu, sætter samlingens værdi først på et nyt Home, giver Shop sin egen fane igen og lader medlemmer af appens valgfrie fællesskab foreslå kortbytter til hinanden.
+Version 1.8, som er ude nu, føjer forseglede produkter til scanneren og porteføljen, en ugentlig personlig guide til samlerens egne kort og samlerens år som en animeret historie.
 
 CardCapture virker med ni spil, med Pokémon på engelsk og japansk: Pokémon, Magic: The Gathering, Yu-Gi-Oh!, One Piece, Lorcana, Digimon, Dragon Ball Super (Fusion World), Union Arena og Gundam Card Game. Der er markedspriser for dem alle undtagen Gundam Card Game, hvor ingen kilde er pålidelig endnu; dér siger appen det i stedet for at vise et opdigtet tal. Appen findes på 11 sprog.
 
@@ -20,12 +20,14 @@ Før et kort sendes til gradering, kan CardCapture skønne dets karakter ud fra 
 
 CardCapture tjekker trykket, som en erfaren samler ser på det: rasterprikkerne, blækket, typografien, hvordan folien bevæger sig, når kortet vippes, og om de trykte detaljer passer til netop det tryk. Resultatet er en sandsynlighed med beviserne bag, aldrig et stempel. Et foto kan ikke bevise, at et kort er ægte, og det påstår appen heller aldrig.
 
-## Nyt i 1.6
+## Nyt i 1.8
 
-- Home sætter porteføljen først, med valutaen ved siden af værdien og afkastet for hver beholdning. Indsigt viser, hvor værdien ligger, og Pro viser, hvordan hver mappe, hvert spil og hvert sæt har klaret sig.
-- Shop er igen en fane: "Til salg" viser markedspriser, der falder, og "Dine ønsker" viser eBay-annoncer til eller under brugerens egen pris (udbudspriser).
-- Fællesskabet har sit eget rum med Feed, Opdag, Bytte og Profil, så medlemmer kan foreslå kortbytter til hinanden.
-- Pro giver en ugentlig rapport, en værdi-PDF og graderede kort i totalen, og et kort kan sættes til salg på eBay lige efter AI-Grading.
+- **Forseglede produkter:** peg kameraet på stregkoden på en boosterpakke, booster box, Elite Trainer Box eller bundle, se prisen, og følg den. Er stregkoden ikke nok, viser appen de nærmeste produkter, og samleren vælger. Kort og forseglede produkter har hver sin graf på Home.
+- **Din personlige guide (Pro):** én gang om ugen læser den prishistorikken for samlerens egne kort, sæt og forseglede produkter og viser, hvad der skiller sig ud, med årets graf og et risikoniveau. Det er data, ikke rådgivning.
+- **USA og Europa side om side:** prisgrafen tegner én linje for hvert marked, op til et år tilbage, hvor tallene findes.
+- **Rå, Graderingsfirmaer og Gradering:** tre faner efter en scanning viser den ugraderede pris, hvad hver karakter sælges for, og om det ser ud til at kunne betale sig at sende kortet ind, når graderingsfirmaets pris er trukket fra. Et skøn.
+- **Dit år i kort:** årets fund, top fem og samlertypen, fortalt som en animeret historie, der kan deles.
+- Magic-kort viser også Mana Pools priser med Mana Pools tilladelse, og der er tolv medaljer at optjene ved at bruge appen.
 
 ## Bygget til rigtige samlinger
 
@@ -40,7 +42,7 @@ CardCapture tjekker trykket, som en erfaren samler ser på det: rasterprikkerne,
 
 ## Privat fra starten
 
-Ingen annoncenetværk og ingen tracking. Samlingen ligger på enheden og, hvis brugeren vil, i brugerens eget private iCloud. Intet om brugeren når CardCaptures server, medmindre man melder sig ind i fællesskabet, og en profil kan slettes når som helst. Links til eBay er mærket som partnerlinks.
+Ingen annoncenetværk og ingen tracking. Samlingen ligger på enheden og, hvis brugeren vil, i brugerens eget private iCloud. CardCaptures servere ved ikke, hvem brugeren er, medmindre man melder sig ind i fællesskabet, og en profil kan slettes når som helst. Links til eBay og TCGplayer er affiliatelinks, mærket "Reklame".
 
 ## Pris og tilgængelighed
 
